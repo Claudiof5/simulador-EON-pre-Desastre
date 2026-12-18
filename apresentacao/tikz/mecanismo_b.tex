@@ -1,0 +1,24 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}\usepackage{amsmath,amssymb}\usepackage{xcolor}
+\usepackage{tikz}\usetikzlibrary{arrows.meta,positioning,decorations.pathreplacing,patterns,shapes.geometric}
+\usepackage[paperwidth=30cm,paperheight=20cm,margin=1cm]{geometry}\pagestyle{empty}
+\begin{document}\centering
+\begin{tikzpicture}[font=\small,x=0.42cm,y=0.42cm,
+    bg/.style={fill=orange!55},
+    mig/.style={fill=blue!35,postaction={pattern=dots,pattern color=blue!70!black}}]
+  % spectrum bar of link (w,u), F slots, slot 1 at the bottom
+  \foreach \i in {0,...,15} \draw[gray!60] (0,\i) rectangle (1.6,\i+1);
+  \foreach \i in {0,1,6,7,8} \fill[bg] (0,\i) rectangle (1.6,\i+1);
+  \foreach \i in {2,3,4} \fill[mig] (0,\i) rectangle (1.6,\i+1);
+  \fill[pattern=north east lines,pattern color=blue!70!black] (0,11) rectangle (1.6,16);
+  \draw[thick] (0,0) rectangle (1.6,16);
+  \draw[decorate,decoration={brace,amplitude=4pt}] (1.8,16) -- node[right=4pt,font=\scriptsize,align=left] {$R_e(t)$ reservado:\\ fechado ao fundo} (1.8,11);
+  \draw[decorate,decoration={brace,amplitude=4pt}] (1.8,10.9) -- node[right=4pt,font=\scriptsize,align=left] {fundo de\\ $A$ e $B$\\ e migração} (1.8,0);
+  \node[font=\scriptsize,above] at (0.8,16) {slot $F$};
+  \node[font=\scriptsize,below] at (0.8,0) {slot 1};
+  \fill[bg] (-0.2,-2.0) rectangle (0.4,-1.4);
+  \node[font=\scriptsize,anchor=west] at (0.4,-1.7) {fundo};
+  \fill[mig] (5.0,-2.0) rectangle (5.6,-1.4);
+  \node[font=\scriptsize,anchor=west] at (5.6,-1.7) {migração};
+\end{tikzpicture}
+\end{document}

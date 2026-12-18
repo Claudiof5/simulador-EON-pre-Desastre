@@ -1,0 +1,27 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}\usepackage{amsmath,amssymb}\usepackage{xcolor}
+\usepackage{tikz}\usetikzlibrary{arrows.meta,positioning,decorations.pathreplacing,patterns,shapes.geometric}
+\usepackage[paperwidth=30cm,paperheight=20cm,margin=1cm]{geometry}\pagestyle{empty}
+\begin{document}\centering
+\begin{tikzpicture}[font=\small,
+    nd/.style={circle,draw,thick,minimum size=7mm,inner sep=0pt},
+    prot/.style={line width=2.4pt,blue!65!black},
+    shared/.style={line width=1.2pt,gray!60,dashed},
+    lab/.style={font=\scriptsize,fill=white,inner sep=1pt,text=black}]
+  \node[nd,fill=red!20,draw=red!70!black] (s) at (0,0) {$s$};
+  \node[font=\scriptsize,red!60!black,left=2pt of s] {$V_d$};
+  \node[nd] (w) at (2.7,0) {$w$};
+  \node[nd] (a) at (4.6,1.5) {$u$};
+  \node[nd] (b) at (4.6,-1.5) {$v$};
+  \node[nd,fill=green!15] (d) at (7.0,0) {$d_A$};
+  \draw[shared] (s) -- node[lab,above=2pt] {$\sigma{=}3$: A, B, C} (w);
+  \draw[prot] (w) -- node[lab,sloped,above=2pt] {$\sigma{=}2$: A, B} (a);
+  \draw[prot] (a) -- node[lab,sloped,above=2pt] {$\sigma{=}1$: A} (d);
+  \draw[shared] (w) -- node[lab,sloped,below=2pt] {$\sigma{=}2$: B, C} (b);
+  \draw[shared] (b) -- node[lab,sloped,below=2pt] {$\sigma{=}2$: A, C} (d);
+  \node[font=\scriptsize,align=left,anchor=north west] at (-0.6,-2.35)
+    {Provedores A, B, C; $K=\{A,B\}$; caminho principal de $A$: $s,w,u,d_A$.\\
+     \textcolor{blue!65!black}{\rule[0.5ex]{4mm}{2pt}} exclusivo de $K$: reservado\\
+     \textcolor{gray}{\rule[0.5ex]{1.5mm}{1pt}\,\rule[0.5ex]{1.5mm}{1pt}} compartilhado com $C$: não reservado};
+\end{tikzpicture}
+\end{document}

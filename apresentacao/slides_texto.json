@@ -1,0 +1,205 @@
+{
+  "1": {
+    "text1": "Reserva cooperativa de espectro para migração de datacenters na janela de aviso de desastres",
+    "text2": "Redes ópticas elásticas compartilhadas por vários provedores\n \nCláudio de Faria Dantas\nTrabalho de Conclusão de Curso · Dezembro de 2026",
+    "notas": "Apresentar-se e o tema: o que provedores que compartilham uma rede óptica podem fazer, juntos, quando um desastre é previsto e eles precisam tirar os dados de um datacenter antes da falha. Vamos do básico (como o espectro é alocado) até a solução. (~20 s)"
+  },
+  "2": {
+    "text1": "Como uma rede óptica elástica aloca espectro",
+    "text2": "O espectro de cada fibra é dividido em fatias de frequência: os slots\nUma conexão recebe um caminho e um bloco de slots vizinhos (contiguidade)\nO mesmo bloco em todos os enlaces do caminho (continuidade)\nFirst-Fit: tenta os caminhos mais curtos e pega o primeiro bloco livre\nSem bloco livre, a conexão é bloqueada",
+    "text3": "Caminhos mais curtos permitem modulações mais eficientes, que ocupam menos slots para a mesma taxa.",
+    "notas": "Como funciona uma rede óptica elástica. O espectro de cada fibra é dividido em fatias de frequência, os slots. Para atender uma conexão de A até D, a rede escolhe um caminho, aqui A–B–C–D, e um bloco de slots vizinhos, a contiguidade, e esse bloco precisa ser o mesmo em todos os enlaces do caminho, a continuidade. No exemplo, as cores mostram o que o First-Fit escolheria sem cada regra. Sem continuidade, em âmbar, ele pegaria o primeiro bloco de três vizinhos em cada enlace: 3 a 5 no A–B, 6 a 8 no B–C e no C–D; mas estão em posições diferentes. Sem contiguidade, em vermelho, pegaria os três primeiros slots livres de cada enlace, que nem são vizinhos. Com as duas regras, o primeiro bloco livre nos três enlaces é o 9 a 11. O First-Fit tenta os caminhos candidatos, do mais curto ao mais longo, como o A–E–F–D tracejado, e pega o primeiro bloco livre; se não houver bloco em nenhum caminho, a conexão é bloqueada. Caminhos mais curtos também permitem modulações mais eficientes, que gastam menos slots. (~1,5 min)"
+  },
+  "3": {
+    "text1": "Desastres na literatura: antes, durante o aviso, depois",
+    "text2": "Antes (proativa)",
+    "text3": "Janela de aviso",
+    "text4": "Depois (reativa)",
+    "text5": "Proteger a rede com caminhos de reserva para falhas",
+    "text6": "Preparação: evacuar dados, reconfigurar a rede",
+    "text7": "Restaurar o tráfego atingido; cooperação entre datacenters e operadoras via mediador",
+    "text8": "Este trabalho está aqui",
+    "text9": "Uma ação comum: reservar espectro",
+    "text10": "Reservar parte do enlace para um tipo de tráfego é técnica conhecida. Mas numa rede com vários inquilinos, pouco explorada, o espectro que um usuário libera é ocupado pelo tráfego de outro: é a multiplexação estatística que torna a rede compartilhada eficiente. Reservar sozinho não garante que o espaço fique para quem reservou.",
+    "notas": "A literatura sobre desastres em redes ópticas, como o levantamento de Rak et al. (2021), separa as ações em três fases. Antes, de forma proativa, protegendo a rede com caminhos de backup (survey de Shen, Guo e Bose, 2016), pensados para falhas isoladas. Na janela de aviso, a fase de preparação: evacuação de dados de datacenters ameaçados (Ferdousi et al., 2015; Ma et al., 2017), reconfiguração disparada pelo alerta (Tornatore et al., 2020) e evacuação de máquinas virtuais (Ayoub et al., 2021). É aqui que este trabalho está. Depois da falha: a família DRAMA (Zou et al., 2021, 2022, 2025) prioriza o tráfego atingido, degradando o serviço de quem está numa zona de mitigação; e Sahoo et al. (GLOBECOM 2022; JOCN 2025) fazem datacenters e operadoras cooperarem por meio de um mediador neutro. Para priorizar um tipo de tráfego, uma técnica conhecida é a reserva de espectro (trunk reservation), usada em redes elásticas por Callegati et al. (2014) e Bonani et al. (2018). Todos supõem um único operador, ou um mediador que decide por todos. Numa rede com vários inquilinos que alocam sozinhos o mesmo espectro, o que um libera é ocupado pelo tráfego de outro: a multiplexação estatística, normalmente uma virtude da rede compartilhada, aqui vira o obstáculo. Reservar sozinho não garante que o espaço fique para quem reservou. (~1,5 min)"
+  },
+  "4": {
+    "text1": "Um dono da rede, vários provedores de nuvem",
+    "text2": "Visão local",
+    "text3": "Sem controle central",
+    "text4": "Espectro dividido",
+    "text5": "Cada provedor vê e controla só a sua overlay",
+    "text6": "Cada um aloca o próprio tráfego; o InP só informa",
+    "text7": "Num enlace usado por vários, todos disputam os mesmos slots",
+    "notas": "O provedor de infraestrutura (InP) é dono das fibras e aluga overlays a provedores de nuvem, que rodam datacenters. Cada provedor vê só a sua overlay e aloca o próprio tráfego; ninguém controla a rede toda. σ(e) é quantos provedores usam o enlace e. (~1 min)"
+  },
+  "5": {
+    "text1": "A rede física: USNET",
+    "text2": "24",
+    "text3": "43",
+    "text4": "nós",
+    "text5": "enlaces",
+    "text6": "250–2600 km",
+    "text7": "comprimento dos enlaces",
+    "text8": "O desastre atinge o nó 9, onde fica o datacenter de todos os provedores, e derruba os 5 enlaces que saem dele.",
+    "notas": "A rede física usada em todos os experimentos é a USNET, um backbone dos Estados Unidos com 24 nós e 43 enlaces, com comprimentos reais em km (o desenho não está em escala). O desastre é sempre no nó 9, um nó central: quando ele falha, caem também os 5 enlaces em vermelho. (~45 s)"
+  },
+  "6": {
+    "text1": "Exemplo: 5 provedores sobre a USNET",
+    "text2": "12",
+    "text3": "enlaces usados por um só provedor",
+    "text4": "4–5",
+    "text5": "provedores em cada enlace que sai do nó 9",
+    "notas": "Um dos 10 cenários. Cada provedor tem uma overlay sorteada, todos com datacenter no nó 9 e um destino de migração (círculo verde). O último painel mostra σ(e): 12 enlaces são usados por um só provedor, mas todos os enlaces que saem do nó 9, por onde toda migração precisa passar, são usados por 4 ou 5 provedores. (~1 min)"
+  },
+  "7": {
+    "text1": "Um desastre previsto: corrida contra o tempo",
+    "text2": "Entre o alerta e a falha há uma janela de aviso (≈ 5 min)\nCada provedor descobre a ameaça num instante diferente\nNa janela, precisa migrar seus dados críticos para longe do nó 9\nA migração disputa espectro com o tráfego de fundo e com a migração dos outros",
+    "text3": "Pergunta: como migrar mais antes da falha, se ninguém controla a rede inteira?",
+    "notas": "Desastres derrubam muitos elementos juntos. Quando há previsão, existe uma janela entre o alerta e a falha. Cada provedor descobre num momento diferente e precisa tirar seus dados críticos do nó 9, disputando espectro com o tráfego de fundo, que continua, e com os outros provedores, todos saindo pelos mesmos enlaces. (~1 min)"
+  },
+  "8": {
+    "text1": "Tentativa 1: desviar do desastre",
+    "text2": "+7,7 pp",
+    "text3": "de dados migrados (IC pareado 5,5 a 9,9), positivo nos 10 cenários",
+    "text4": "Quem não precisa do nó 9 passa longe dele. Custa +3,2 pp de bloqueio do fundo, e cada provedor faz sozinho: vira a referência.",
+    "notas": "Primeira ideia, simples: o tráfego que não precisa do nó 9 deixa de usá-lo. A fração migrada sobe de 59,4% para 67,2%. Não exige cooperação, então passa a ser a referência para o resto. pp = pontos percentuais. (~45 s)"
+  },
+  "9": {
+    "text1": "Tentativa 2: reservar espectro sozinho",
+    "text2": "+1,3 pp",
+    "text3": "A ideia",
+    "text4": "Fechar parte do enlace ao próprio tráfego de fundo e deixar o espaço para a migração",
+    "text5": "com todos reservando, cada um sozinho",
+    "text6": "O problema",
+    "text7": "O espectro que eu libero só fica para mim se ninguém de fora usa o enlace. E os enlaces que saem do nó 9 têm 4 ou 5 usuários.",
+    "text8": "Num enlace compartilhado, o espaço liberado é ocupado pelo fundo de outro provedor",
+    "text9": "Só onde σ(e) = 1",
+    "text10": "Sozinho, só vale nos enlaces que ninguém mais usa",
+    "notas": "Segunda ideia: reserva de espectro, conhecida como trunk reservation. Sozinho, um provedor só pode reservar com segurança nos enlaces que só ele usa. Esses enlaces são poucos e ficam longe do nó 9, então o ganho é pequeno: 1,3 pp, mesmo com os 5 fazendo isso ao mesmo tempo. (~1 min)"
+  },
+  "10": {
+    "text1": "Tentativa 3: reservar em grupo (proposta)",
+    "text2": "O InP divulga σ(e)",
+    "text3": "Quantos provedores usam cada enlace, sem dizer quais",
+    "text4": "O grupo acha enlaces exclusivos",
+    "text5": "Onde todos os usuários são membros, reservar funciona",
+    "text6": "Só o próprio tráfego",
+    "text7": "O fundo dos membros sai da faixa reservada; a migração usa qualquer slot livre",
+    "notas": "A proposta: provedores que formam um grupo comparam σ(e) com quantos deles usam cada enlace. Se os números batem, só membros usam aquele enlace, e reservar ali funciona, porque ninguém de fora ocupa o espaço liberado. No exemplo, sozinho A só reserva em (u,d_A); com B no grupo, também em (w,u). O enlace de saída (s,w) continua sem reserva, porque C o usa. Nos enlaces reservados, cada membro mantém o próprio tráfego de fundo fora da faixa reservada, e a migração pode usar qualquer slot livre. Não há controlador central: ninguém decide pelos outros. Isso responde onde reservar; o próximo slide mostra quanto. (~1 min)"
+  },
+  "11": {
+    "text1": "Primeira ideia: reserva fixa",
+    "text2": "Em cada enlace exclusivo, o fundo dos membros fica fora dos Rₑ = ⌈ρF⌉ slots do topo até a falha; a migração usa qualquer slot livre. O ρ é fixado antes: testamos de 25% a 95%.",
+    "text3": "livre para todo o tráfego",
+    "text4": "Rₑ = ⌈ρF⌉ (ρ = 55%): fora do fundo",
+    "text5": "ρ pequeno demais",
+    "text6": "ρ grande demais",
+    "text7": "Quem está atrasado não termina: a reserva não cresce quando ele precisa",
+    "text8": "Espectro preso mesmo quando o membro adiantou ou terminou: o tráfego normal é bloqueado à toa",
+    "notas": "A primeira ideia foi a mais simples: em cada enlace exclusivo do grupo, reservar uma fração fixa ρ do espectro, R_e igual a ρ vezes F, arredondado para cima: o tráfego de fundo dos membros não usa esses slots, e a migração usa qualquer slot livre, do aviso até a falha. Testamos de 25 a 95% do enlace. O problema é escolher essa fração antes. Pequena demais, quem está atrasado não termina, porque a reserva não cresce quando ele precisa. Grande demais, o espectro fica preso mesmo depois que o membro adiantou ou terminou, e o tráfego normal é bloqueado à toa. Isso levou à versão adaptativa. (~40 s)"
+  },
+  "12": {
+    "text1": "Refinamento: reserva adaptativa por demanda",
+    "text2": "νₒ(t): o pedido do membro o, os slots de que ele precisa agora para terminar exatamente na falha",
+    "text3": "Recalculada a cada instante, para cada membro\nAtrasou: a reserva cresce, até o enlace inteiro perto da falha\nAdiantou: a reserva encolhe\nTerminou os dados críticos: a reserva some\nVários membros em cl(e): vale o maior pedido, até F",
+    "notas": "O refinamento: em vez de uma fração fixa, a regra é adaptativa: a cada instante, o membro pede os slots de que ainda precisa para terminar a tempo, isto é, ν_o(t): o volume crítico que falta, D_o menos M_o(t), dividido pelo tempo até a falha, t_d menos t, e pela capacidade de um slot no caminho do membro, κ_o vezes C. Pela lei de Little, essa é a banda que, se usada só pela migração, termina tudo exatamente na falha. Como ela é recalculada a cada instante: se o membro está no ritmo, a reserva fica constante; se atrasa, ela cresce e pode chegar ao enlace inteiro perto da falha; se adianta, encolhe; quando termina os dados críticos, some e devolve o espectro ao tráfego normal. A segunda fórmula dá a reserva do enlace, R_e(t): entre os membros cujo corredor passa por e, o conjunto cl(e), vale o maior pedido, limitado ao enlace inteiro, F. Ao contrário da reserva fixa, ninguém precisa escolher um valor antes: a reserva acompanha o quanto falta. (~1,5 min)"
+  },
+  "13": {
+    "text1": "Como avaliamos: cenários e métricas",
+    "text2": "5",
+    "text3": "10",
+    "text4": "32",
+    "text5": "3",
+    "text6": "1.290",
+    "text7": "provedores",
+    "text8": "cenários aleatórios",
+    "text9": "grupos possíveis",
+    "text10": "cargas de fundo",
+    "text11": "simulações (SimPy)",
+    "text12": "Fração migrada (η)",
+    "text13": "Bloqueio do fundo",
+    "text14": "Comparação pareada",
+    "text15": "Parte dos dados críticos que sai antes da falha, de 0 a 1. Com η = 1, o provedor completou a migração",
+    "text16": "Fração do tráfego normal recusada na janela de aviso: o custo de reservar",
+    "text17": "Cada variante contra a referência no mesmo cenário. Ganhos em pontos percentuais (pp), com IC de 95%",
+    "text18": "Referência: cada provedor desvia do nó 9 e não reserva nada (tentativa 1).",
+    "notas": "Simulamos 5 provedores em 10 cenários aleatórios, avaliando todos os 32 grupos possíveis e três níveis de tráfego de fundo: 1.290 simulações de eventos discretos. Duas métricas. A principal é a fração migrada, η: a parte dos dados críticos que sai antes da falha, de 0 a 1; um provedor com η igual a 1 completou a migração. O custo é o bloqueio do tráfego de fundo: a fração do tráfego normal que a rede recusa durante a janela. Toda variante é comparada com a referência no mesmo cenário, e os ganhos são diferenças em pontos percentuais, com intervalo de confiança de 95% sobre os 10 cenários. (~1 min)"
+  },
+  "14": {
+    "text1": "O ganho cresce com o tamanho do grupo",
+    "text2": "+8,8 pp",
+    "text3": "com os 5 cooperando (IC 5,3 a 12,3), positivo nos 10 cenários",
+    "text4": "+1,3 pp",
+    "text5": "os 5 reservando, cada um sozinho (IC 0,0 a 2,7)",
+    "text6": "Custo: +3,3 pp de bloqueio do fundo dos membros.",
+    "notas": "O ganho sobre a referência cresce mais rápido que o grupo: 0,3; 0,7; 1,7; 3,6 e 8,8 pp. Grupos pequenos ganham pouco; com todos, o ganho é grande e aparece nos 10 cenários. A comparação com a reserva individual é no 5: os mesmos cinco provedores, cada um reservando sozinho, ganham só 1,3 pp. Para cada provedor, entrar compensa em média, em qualquer tamanho de grupo. (~1 min)"
+  },
+  "15": {
+    "text1": "Para cada provedor, entrar no grupo compensa",
+    "text2": "+9,1 pp",
+    "text3": "na própria migração para quem entra como quinto membro (+1,5 pp como o primeiro)",
+    "text4": "6%",
+    "text5": "dos casos em que entrar piora a própria migração; pior caso: −3,9 pp",
+    "text6": "Custo: cerca de 1 pp de bloqueio do próprio fundo a cada 3 pp de migração.",
+    "notas": "Pela ótica de um provedor: comparo a minha migração entrando no grupo com a minha migração quando o grupo se forma sem mim. Em média, entrar compensa em qualquer tamanho de grupo, e mais quanto mais completo ele está: de 1,5 pp, entrando sozinho, a 9,1 pp, sendo o quinto. Entrar piora a própria migração em só 6% dos casos, e o pior caso em todos os 800 é perder 3,9 pp. Na maioria dos outros, entrar ajuda; quando não muda nada, muitas vezes é porque o provedor já completaria a migração de qualquer jeito. O custo é bloquear mais o próprio tráfego normal, cerca de 1 ponto a cada 3 de migração. (~1 min)"
+  },
+  "16": {
+    "text1": "Por quê: o grupo libera mais enlaces para reservar",
+    "text2": "Mais enlaces",
+    "text3": "Com os 5: 8,5 enlaces em grupo, contra 2,2 se cada um reservar sozinho",
+    "text4": "Mesma eficiência",
+    "text5": "Ao mesmo custo, cooperativa e individual compram a mesma migração: 2,6–2,7 pp por pp de bloqueio",
+    "notas": "Lembram do painel σ(e)? Um enlace só pode ser reservado quando todos os seus usuários estão no grupo. Os enlaces de saída do nó 9 têm 4 ou 5 usuários, então só com quase todos no grupo eles entram. A comparação justa com a reserva individual é a barra de 5: os mesmos cinco provedores reservam 8,5 enlaces em grupo, contra 2,2 cada um sozinho. Por ponto de bloqueio, as duas compram a mesma migração; o grupo simplesmente vai mais longe. (~1,5 min)"
+  },
+  "17": {
+    "text1": "Quanto reservar importa menos que onde reservar",
+    "text2": "+0,9 pp",
+    "text3": "da regra por demanda sobre a fixa, ao mesmo custo (IC 0,4 a 1,5)",
+    "text4": "As regras ficam quase na mesma curva. A fixa com ρ = 95% migra mais (+10,0 pp), mas custa 5,6 pp de bloqueio.",
+    "notas": "Nos mesmos enlaces, a regra por demanda migra só 0,9 pp a mais que a reserva fixa ao mesmo custo, positivo em 9 de 10 cenários. A escolha dos enlaces pesa mais que a regra de dimensionamento. (~1 min)"
+  },
+  "18": {
+    "text1": "Cenário a cenário",
+    "notas": "Os intervalos largos vêm da diferença entre cenários, não de ruído dentro de cada um. Cada painel é um cenário: o ganho cooperativo vai de 2,7 pp no cenário 3 a 19,4 pp no cenário 4, porque depende de quantos enlaces exclusivos o sorteio das overlays cria. Mas a ordem quase sempre se repete: a cooperativa fica acima da individual em todos os cenários e acima da curva fixa em 9 de 10. Por isso as comparações são pareadas, dentro de cada cenário. (~20 s)"
+  },
+  "19": {
+    "text1": "Com menos tráfego de fundo, o ganho cai",
+    "text2": "67% → 79%",
+    "text3": "migrado pela referência de 156 para 78 Erlangs: sobra menos para ganhar",
+    "text4": "≈ 3 pp",
+    "text5": "a mais de bloqueio do fundo com o grupo, nas três cargas: o custo quase não muda",
+    "text6": "A cooperação vale mais quando o espectro está escasso. Em grupo, ganha sempre mais que cada um sozinho.",
+    "notas": "Repetimos o experimento com três cargas de fundo: 156 Erlangs, a carga dos resultados anteriores, 117 e 78. Com menos tráfego de fundo, a referência já migra mais, de 67 para 79%, e sobra menos para ganhar: o ganho do grupo cai de 8,8 para 6,5 e 3,9 pp. O custo em bloqueio do fundo fica em cerca de 3 pp nas três cargas. Em todas as cargas, o grupo ganha mais que os cinco reservando sozinhos. A cooperação vale mais quando o espectro está escasso. (~40 s)"
+  },
+  "20": {
+    "text1": "Avisar os outros soma ao ganho do grupo",
+    "text2": "+12,9 pp",
+    "text3": "na rede com aviso + cooperação (8,8 sem aviso); 16% → 38% completam a migração",
+    "text4": "−1,9 pp",
+    "text5": "custo de avisar para o primeiro a descobrir, já cooperando (13,4 → 11,5); sem cooperação, −3,8",
+    "text6": "Ninguém sabe antes se será o primeiro: em média, avisar compensa, se houver reciprocidade.",
+    "notas": "Todas as barras são contra a mesma referência: sem aviso e sem cooperação. A barra escura é a rede inteira: só o aviso dá 4,6 pp, só a cooperação 8,8, e os dois juntos 12,9; os efeitos quase se somam, e 38% dos provedores completam a migração, contra 16%. A barra vermelha é o primeiro a descobrir, que é quem avisa. Sozinho, o aviso custa a ele 3,8 pp, porque perde a vantagem de ter começado antes. Já cooperando, avisar custa só 1,9 pp: ele vai de 13,4 para 11,5, enquanto os outros vão de 7,6 para 13,2. A reserva em grupo protege a maior parte do que ele perderia. O intervalo do primeiro é largo porque é um provedor por cenário. Como ninguém sabe antes se será o primeiro, avisar compensa em média, desde que os outros também avisem quando forem os primeiros. (~1 min)"
+  },
+  "21": {
+    "text1": "Limitações",
+    "text2": "Um local de desastre",
+    "text3": "Informação verdadeira",
+    "text4": "Nó 9 em todos os cenários",
+    "text5": "InP e membros não mentem; previsão perfeita",
+    "text6": "Rede muito carregada",
+    "text7": "Só o caminho principal",
+    "text8": "Não se estende a redes com pouco bloqueio",
+    "text9": "Caminhos alternativos dos membros ficam sem reserva",
+    "text10": "Grupos parciais: quem fica de fora não reserva",
+    "text11": "Com eles usando a reserva individual, a comparação seria mais justa para grupos pequenos; os resultados com os 5 não mudam",
+    "notas": "O alcance do trabalho: um único local de desastre, premissas de informação honesta e previsão perfeita, regime de carga alta e reserva só no caminho principal. E uma escolha do desenho experimental: em grupos parciais, os provedores de fora não reservam; usar a reserva individual para eles seria uma comparação mais justa para grupos pequenos, sem mudar os resultados com todos cooperando. (~45 s)"
+  },
+  "22": {
+    "text1": "Conclusões",
+    "text2": "Trocar só informação já permite migrar mais: +8,8 pp com todos os provedores",
+    "text3": "O ganho vem de liberar enlaces compartilhados, por isso exige quase todos no grupo",
+    "text4": "Avisar os outros soma ao ganho, mas depende de confiança entre provedores",
+    "notas": "A resposta à pergunta: sim, provedores que só trocam informação migram mais, mas quase todos precisam participar. O valor está em quais enlaces podem ser reservados. O aviso compartilhado é uma alavanca extra que depende de confiança. (~45 s)"
+  }
+}

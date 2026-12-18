@@ -1,0 +1,47 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}\usepackage{amsmath,amssymb}\usepackage{xcolor}
+\usepackage{tikz}\usetikzlibrary{arrows.meta,positioning,decorations.pathreplacing,patterns,shapes.geometric}
+\usepackage[paperwidth=30cm,paperheight=20cm,margin=1cm]{geometry}\pagestyle{empty}
+\begin{document}\centering
+\begin{tikzpicture}[font=\small,x=1.15cm,y=1.0cm,
+    nd/.style={circle,draw,thick,minimum size=6.5mm,inner sep=0pt,fill=white},
+    phys/.style={line width=0.8pt,gray!55},
+    p1/.style={line width=1.8pt,blue!65!black},
+    p2/.style={line width=1.8pt,orange!85!black},
+    lab/.style={font=\scriptsize,fill=white,inner sep=1pt}]
+  % disaster zone
+  \fill[red!8] (0,0) circle (0.75);
+  \draw[red!70!black,dashed,thick] (0,0) circle (0.75);
+  \node[font=\scriptsize,red!60!black,align=center,anchor=north] at (0,-0.8) {zona de\\[-2pt] desastre $V_d$};
+  % physical-only links
+  \coordinate (s) at (0,0); \coordinate (a) at (2,1.1); \coordinate (b) at (2,-1.1);
+  \coordinate (c) at (4,1.3); \coordinate (e) at (4,-1.1); \coordinate (f) at (6,1.0); \coordinate (g) at (6,-1.3);
+  \draw[phys] (c) -- (e); \draw[phys] (f) -- (g);
+  % provider 1 (blue) and provider 2 (orange); shared links drawn with both colors
+  \draw[p1,transform canvas={yshift=1.3pt}] (s) -- (a);
+  \draw[p2,transform canvas={yshift=-1.3pt}] (s) -- (a);
+  \draw[p1,transform canvas={xshift=1.3pt}] (a) -- (b);
+  \draw[p2,transform canvas={xshift=-1.3pt}] (a) -- (b);
+  \draw[p2] (s) -- (b); \draw[p2] (b) -- (e); \draw[p2] (e) -- (g);
+  \draw[p1] (a) -- (c); \draw[p1] (c) -- (f);
+  \path (s) -- node[lab,sloped,above=3pt] {$\sigma{=}2$} (a);
+  \path (s) -- node[lab,sloped,below=3pt] {$\sigma{=}1$} (b);
+  \path (a) -- node[lab,right=3pt] {$\sigma{=}2$} (b);
+  % nodes
+  \node[nd,fill=red!20,draw=red!70!black] (S) at (s) {$s$};
+  \node[nd] at (a) {}; \node[nd] at (b) {}; \node[nd] at (c) {}; \node[nd] at (e) {};
+  \node[nd,fill=green!15] at (f) {$d_1$};
+  \node[nd,fill=green!15] at (g) {$d_2$};
+  % datacenters
+  \node[cylinder,shape border rotate=90,draw,fill=gray!15,minimum width=5mm,minimum height=6mm,aspect=0.3,inner sep=0pt,font=\tiny] (dc) at (-1.9,0.3) {DC};
+  \node[font=\scriptsize,align=center,anchor=north] at (-1.9,-0.1) {datacenters dos\\[-2pt] provedores 1 e 2, em $s$};
+  \draw[-{Stealth[length=1.6mm]},gray!60!black] (dc) -- (S);
+  % legend
+  \node[font=\scriptsize,align=left,anchor=north west] at (7.0,1.5)
+    {\textcolor{blue!65!black}{\rule[0.5ex]{4mm}{1.8pt}} overlay do provedor 1\\
+     \textcolor{orange!85!black}{\rule[0.5ex]{4mm}{1.8pt}} overlay do provedor 2\\
+     \textcolor{gray!55}{\rule[0.5ex]{4mm}{0.8pt}} enlace físico sem overlay\\[3pt]
+     InP: dono de $G$, divulga $\sigma(e)$\\
+     $d_i$: destino da migração};
+\end{tikzpicture}
+\end{document}
