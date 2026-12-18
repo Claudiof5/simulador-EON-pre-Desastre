@@ -12,7 +12,7 @@ import pandas as pd
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-from run_load_experiment import pastas  # noqa: E402
+from run_load_experiment import FIXAS, pastas  # noqa: E402
 from run_first_fit_window import pasta as ff_pasta  # noqa: E402
 from simulador.analysis.cooperation_metrics import expandir_para_todos_k  # noqa: E402
 
@@ -56,13 +56,13 @@ def ic(x):
 def gap_curva_fixa(df: pd.DataFrame) -> pd.Series:
     """eta of cooperative K = I minus the piecewise-linear fixed curve at its B_n.
 
-    The curve joins the reference and the three fixed reservations; beyond the
-    largest rho its last segment is extended (np.interp would hold it flat).
+    The curve joins the reference and the fixed reservations; beyond the largest
+    rho its last segment is extended (np.interp would hold it flat).
     """
     kI = df[df.k == I]
     gaps = {}
     for b, g in kI.groupby("base_index"):
-        pts = g[g.mecanismo.isin(["sem reserva", "fixa 25%", "fixa 55%", "fixa 85%"])]
+        pts = g[(g.mecanismo == "sem reserva") | g.mecanismo.str.startswith("fixa")]
         pts = pts.sort_values("B_n")
         coop = g[g.mecanismo == "demanda cooperativa"].iloc[0]
         x, y = pts.B_n.values, pts.eta_todos.values
@@ -113,9 +113,11 @@ for carga in CARGAS:
     linha["coop_maior_ref"] = int((coop.d_eta_todos > 0).sum())
     linha["coop_maior_ind"] = int((coop.eta_todos > ind.eta_todos).sum())
     linha["gap_positivo"] = int((gap_curva_fixa(df) > 0).sum())
-    alem = kI.loc["demanda cooperativa"].B_n > kI.loc["fixa 85%"].B_n
+    maior = f"fixa {max(f for f in FIXAS if f'fixa {f}%' in n)}%"
+    linha["rho_max"] = maior
+    alem = kI.loc["demanda cooperativa"].B_n > kI.loc[maior].B_n
     linha["coop_alem_rho85"] = int(alem.sum())
-    curvas = df[(df.k == I) & df.mecanismo.isin(["sem reserva", "fixa 25%", "fixa 55%", "fixa 85%"])]
+    curvas = df[(df.k == I) & ((df.mecanismo == "sem reserva") | df.mecanismo.str.startswith("fixa"))]
     concavas = 0
     for _, g in curvas.groupby("base_index"):
         g = g.sort_values("B_n")
@@ -164,6 +166,9 @@ for carga in CARGAS:
         s = por_k[(por_k.carga == carga) & (por_k.mecanismo == mec)]
         ax.plot(s.k, s["mean"] * 100, ls, color=cor, lw=1.6, marker=mk, ms=3.5,
                 label=f"{ERLANGS * carga:.0f} Erlangs" if mec == "demanda cooperativa" else None)
+        if mec == "demanda cooperativa":  # 95% confidence band over the scenarios
+            h = T9 * s["std"] / np.sqrt(10) * 100
+            ax.fill_between(s.k, s["mean"] * 100 - h, s["mean"] * 100 + h, color=cor, alpha=0.12, lw=0)
 ax.set_xticks(range(I + 1))
 ax.legend(frameon=False, loc="upper left", title="cooperative (solid)\nindividual (dashed)",
           title_fontsize=8)

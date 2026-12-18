@@ -39,7 +39,7 @@ from run_cooperation_experiment import (
 )
 
 DESTINO = "distancia"
-FIXAS = [25, 55, 85]
+FIXAS = [25, 55, 70, 85, 95]
 RAIZ_PREFIXOS = "output/carga"
 
 

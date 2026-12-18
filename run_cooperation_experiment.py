@@ -189,7 +189,7 @@ def nome_reserva_principal(pct: int) -> str:
     return nome
 
 
-for _pct in (25, 55, 85):
+for _pct in (25, 55, 70, 85, 95):
     nome_reserva_principal(_pct)
 
 COOP_PATH = "output/cenario_disaster_aware{i}.pkl"
