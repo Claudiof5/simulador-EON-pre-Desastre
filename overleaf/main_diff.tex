@@ -1,0 +1,1438 @@
+\documentclass[11pt,a4paper]{article}
+%DIF LATEXDIFF DIFFERENCE FILE
+%DIF DEL main.tex      Tue Nov  3 21:09:32 2026
+%DIF ADD main_v2.tex   Sat Nov 28 22:09:20 2026
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{flafter}
+\usepackage{cite}
+\usepackage{microtype}
+\usepackage{tikz}
+%DIF 17c17
+%DIF < \usetikzlibrary{arrows.meta,positioning,decorations.pathreplacing,patterns}
+%DIF -------
+\usetikzlibrary{arrows.meta,positioning,decorations.pathreplacing,patterns,shapes.geometric} %DIF > 
+%DIF -------
+\usepackage{caption}
+\usepackage{subcaption}
+%DIF 20a20-21
+\usepackage{float} %DIF > 
+\usepackage{array} %DIF > 
+%DIF -------
+\usepackage{hyperref}
+%DIF 21a23
+\graphicspath{{figures/v2/}} %DIF > 
+%DIF -------
+
+\geometry{margin=2.4cm}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue,
+  pdftitle={Cooperative Spectrum Reservation for Datacenter Migration in Multi-Provider Elastic Optical Networks during the Disaster Warning Window},
+  pdfauthor={Cl\'audio de Faria Dantas}}
+
+\theoremstyle{definition}
+\newtheorem{problem}{Problem}
+%DIF 34d37
+%DIF < \newtheorem{definition}{Definition}
+%DIF -------
+
+\providecommand{\keywords}[1]{\par\medskip\noindent\textbf{Keywords:} #1}
+
+\title{Cooperative Spectrum Reservation for Datacenter Migration\\
+in Multi-Provider Elastic Optical Networks\\
+during the Disaster Warning Window}
+\author{Cláudio de Faria Dantas}
+\date{}
+%DIF PREAMBLE EXTENSION ADDED BY LATEXDIFF
+%DIF UNDERLINE PREAMBLE %DIF PREAMBLE
+\RequirePackage[normalem]{ulem} %DIF PREAMBLE
+\RequirePackage{color}\definecolor{RED}{rgb}{1,0,0}\definecolor{BLUE}{rgb}{0,0,1} %DIF PREAMBLE
+\providecommand{\DIFaddtex}[1]{{\protect\color{blue}\uwave{#1}}} %DIF PREAMBLE
+\providecommand{\DIFdeltex}[1]{{\protect\color{red}\sout{#1}}} %DIF PREAMBLE
+%DIF SAFE PREAMBLE %DIF PREAMBLE
+\providecommand{\DIFaddbegin}{} %DIF PREAMBLE
+\providecommand{\DIFaddend}{} %DIF PREAMBLE
+\providecommand{\DIFdelbegin}{} %DIF PREAMBLE
+\providecommand{\DIFdelend}{} %DIF PREAMBLE
+\providecommand{\DIFmodbegin}{} %DIF PREAMBLE
+\providecommand{\DIFmodend}{} %DIF PREAMBLE
+%DIF FLOATSAFE PREAMBLE %DIF PREAMBLE
+\providecommand{\DIFaddFL}[1]{\DIFadd{#1}} %DIF PREAMBLE
+\providecommand{\DIFdelFL}[1]{\DIFdel{#1}} %DIF PREAMBLE
+\providecommand{\DIFaddbeginFL}{} %DIF PREAMBLE
+\providecommand{\DIFaddendFL}{} %DIF PREAMBLE
+\providecommand{\DIFdelbeginFL}{} %DIF PREAMBLE
+\providecommand{\DIFdelendFL}{} %DIF PREAMBLE
+%DIF HYPERREF PREAMBLE %DIF PREAMBLE
+\providecommand{\DIFadd}[1]{\texorpdfstring{\DIFaddtex{#1}}{#1}} %DIF PREAMBLE
+\providecommand{\DIFdel}[1]{\texorpdfstring{\DIFdeltex{#1}}{}} %DIF PREAMBLE
+\providecommand{\DIFscaledelfig}{0.5}
+%DIF HIGHLIGHTGRAPHICS PREAMBLE %DIF PREAMBLE
+\RequirePackage{settobox} %DIF PREAMBLE
+\RequirePackage{letltxmacro} %DIF PREAMBLE
+\newsavebox{\DIFdelgraphicsbox} %DIF PREAMBLE
+\newlength{\DIFdelgraphicswidth} %DIF PREAMBLE
+\newlength{\DIFdelgraphicsheight} %DIF PREAMBLE
+% store original definition of \includegraphics %DIF PREAMBLE
+\LetLtxMacro{\DIFOincludegraphics}{\includegraphics} %DIF PREAMBLE
+\providecommand{\DIFaddincludegraphics}[2][]{{\color{blue}\fbox{\DIFOincludegraphics[#1]{#2}}}} %DIF PREAMBLE
+\providecommand{\DIFdelincludegraphics}[2][]{% %DIF PREAMBLE
+\sbox{\DIFdelgraphicsbox}{\DIFOincludegraphics[#1]{#2}}% %DIF PREAMBLE
+\settoboxwidth{\DIFdelgraphicswidth}{\DIFdelgraphicsbox} %DIF PREAMBLE
+\settoboxtotalheight{\DIFdelgraphicsheight}{\DIFdelgraphicsbox} %DIF PREAMBLE
+\scalebox{\DIFscaledelfig}{% %DIF PREAMBLE
+\parbox[b]{\DIFdelgraphicswidth}{\usebox{\DIFdelgraphicsbox}\\[-\baselineskip] \rule{\DIFdelgraphicswidth}{0em}}\llap{\resizebox{\DIFdelgraphicswidth}{\DIFdelgraphicsheight}{% %DIF PREAMBLE
+\setlength{\unitlength}{\DIFdelgraphicswidth}% %DIF PREAMBLE
+\begin{picture}(1,1)% %DIF PREAMBLE
+\thicklines\linethickness{2pt} %DIF PREAMBLE
+{\color[rgb]{1,0,0}\put(0,0){\framebox(1,1){}}}% %DIF PREAMBLE
+{\color[rgb]{1,0,0}\put(0,0){\line( 1,1){1}}}% %DIF PREAMBLE
+{\color[rgb]{1,0,0}\put(0,1){\line(1,-1){1}}}% %DIF PREAMBLE
+\end{picture}% %DIF PREAMBLE
+}\hspace*{3pt}}} %DIF PREAMBLE
+} %DIF PREAMBLE
+\LetLtxMacro{\DIFOaddbegin}{\DIFaddbegin} %DIF PREAMBLE
+\LetLtxMacro{\DIFOaddend}{\DIFaddend} %DIF PREAMBLE
+\LetLtxMacro{\DIFOdelbegin}{\DIFdelbegin} %DIF PREAMBLE
+\LetLtxMacro{\DIFOdelend}{\DIFdelend} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFaddbegin}{\DIFOaddbegin \let\includegraphics\DIFaddincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFaddend}{\DIFOaddend \let\includegraphics\DIFOincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFdelbegin}{\DIFOdelbegin \let\includegraphics\DIFdelincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFdelend}{\DIFOaddend \let\includegraphics\DIFOincludegraphics} %DIF PREAMBLE
+\LetLtxMacro{\DIFOaddbeginFL}{\DIFaddbeginFL} %DIF PREAMBLE
+\LetLtxMacro{\DIFOaddendFL}{\DIFaddendFL} %DIF PREAMBLE
+\LetLtxMacro{\DIFOdelbeginFL}{\DIFdelbeginFL} %DIF PREAMBLE
+\LetLtxMacro{\DIFOdelendFL}{\DIFdelendFL} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFaddbeginFL}{\DIFOaddbeginFL \let\includegraphics\DIFaddincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFaddendFL}{\DIFOaddendFL \let\includegraphics\DIFOincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFdelbeginFL}{\DIFOdelbeginFL \let\includegraphics\DIFdelincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFdelendFL}{\DIFOaddendFL \let\includegraphics\DIFOincludegraphics} %DIF PREAMBLE
+%DIF AMSMATHULEM PREAMBLE %DIF PREAMBLE
+\makeatletter %DIF PREAMBLE
+\let\sout@orig\sout %DIF PREAMBLE
+\renewcommand{\sout}[1]{\ifmmode\text{\sout@orig{\ensuremath{#1}}}\else\sout@orig{#1}\fi} %DIF PREAMBLE
+\makeatother %DIF PREAMBLE
+%DIF COLORLISTINGS PREAMBLE %DIF PREAMBLE
+\RequirePackage{listings} %DIF PREAMBLE
+\RequirePackage{color} %DIF PREAMBLE
+\lstdefinelanguage{DIFcode}{ %DIF PREAMBLE
+%DIF DIFCODE_UNDERLINE %DIF PREAMBLE
+  moredelim=[il][\color{red}\sout]{\%DIF\ <\ }, %DIF PREAMBLE
+  moredelim=[il][\color{blue}\uwave]{\%DIF\ >\ } %DIF PREAMBLE
+} %DIF PREAMBLE
+\lstdefinestyle{DIFverbatimstyle}{ %DIF PREAMBLE
+	language=DIFcode, %DIF PREAMBLE
+	basicstyle=\ttfamily, %DIF PREAMBLE
+	columns=fullflexible, %DIF PREAMBLE
+	keepspaces=true %DIF PREAMBLE
+} %DIF PREAMBLE
+\lstnewenvironment{DIFverbatim}[1][]{\lstset{style=DIFverbatimstyle}}{} %DIF PREAMBLE
+\lstnewenvironment{DIFverbatim*}[1][]{\lstset{style=DIFverbatimstyle,showspaces=true}}{} %DIF PREAMBLE
+\lstset{extendedchars=\true,inputencoding=utf8}
+
+%DIF END PREAMBLE EXTENSION ADDED BY LATEXDIFF
+
+\begin{document}
+\maketitle
+
+
+\begin{abstract}
+When a disaster is forecast, operators have a short warning window to move critical data away from the threatened site.
+\DIFdelbegin \DIFdel{In an }\DIFdelend \DIFaddbegin \DIFadd{When several cloud providers lease virtual networks on the same }\DIFaddend elastic optical network\DIFdelbegin \DIFdel{shared by several providers}\DIFdelend , each provider sees only its own overlay and learns of the threat at its own time, and \DIFdelbegin \DIFdel{the providers' }\DIFdelend \DIFaddbegin \DIFadd{their }\DIFaddend migrations compete with each other and with background traffic for spectrum.
+We ask whether providers that \DIFdelbegin \DIFdel{cooperate only by exchanging information }\DIFdelend \DIFaddbegin \DIFadd{act together only through information exchange }\DIFaddend can migrate more data before the failure than providers that act alone.
+We propose \emph{cooperative corridor \DIFdelbegin \DIFdel{protection}\DIFdelend \DIFaddbegin \DIFadd{reservation}\DIFaddend }. Using a per-link \DIFdelbegin \DIFdel{tenant count }\DIFdelend \DIFaddbegin \DIFadd{count of providers }\DIFaddend disclosed by the infrastructure \DIFdelbegin \DIFdel{owner}\DIFdelend \DIFaddbegin \DIFadd{provider}\DIFaddend , a group finds the links that only its members use. On those that lie on a member's migration path, all members keep their background traffic out of a reservation sized to the pending migration.
+We simulate five providers sharing the USNET backbone, over every cooperating subset in ten random scenarios.
+Cooperation helps mainly when nearly all providers join, because \DIFdelbegin \DIFdel{a link can be protected }\DIFdelend \DIFaddbegin \DIFadd{spectrum can be reserved on a link }\DIFaddend only when all of its users belong to the group.
+With all five cooperating, the migrated fraction rises on average by 8.8 percentage points over disaster-aware routing and by 7.5 points over \emph{individual \DIFdelbegin \DIFdel{protection}\DIFdelend \DIFaddbegin \DIFadd{reservation}\DIFaddend }, in which each provider \DIFdelbegin \DIFdel{protects only }\DIFdelend \DIFaddbegin \DIFadd{reserves only on }\DIFaddend the links it uses alone. Both gains are positive in all ten scenarios, at a cost of 3.3 points of background blocking.
+\DIFaddbegin \DIFadd{Per point of background blocking, cooperative and individual reservation buy about the same migration; cooperation helps because it enlarges the set of links on which spectrum can be reserved, so a group can buy much more migration than a provider alone. }\DIFaddend On the same links and at the same background blocking, sizing the reservation to the pending migration adds on average only \DIFdelbegin \DIFdel{1.1 }\DIFdelend \DIFaddbegin \DIFadd{0.9 }\DIFaddend points over a fixed fraction\DIFdelbegin \DIFdel{, so which links are protected matters more than how the reservation is sized}\DIFdelend .
+Joining a group raises a provider's own migrated fraction on average at every group size.
+With half the background load, the gain of full cooperation over disaster-aware routing falls to 3.9 points at about the same cost.
+If the first provider to discover the threat warns the others, the warning alone raises the migrated fraction by 4.6 points over disaster-aware routing for about 1 point of background blocking \DIFaddbegin \DIFadd{measured from the first discovery on}\DIFaddend , although the provider that warns loses part of its own; combined with full cooperation, the gain reaches 12.9 points.
+Even so, only 38\% of the providers complete their migration, against 16\% \DIFdelbegin \DIFdel{without cooperation}\DIFdelend \DIFaddbegin \DIFadd{with disaster-aware routing alone}\DIFaddend .
+\end{abstract}
+
+\keywords{elastic optical networks $\cdot$ disaster preparedness $\cdot$ datacenter migration $\cdot$ multi-provider cooperation $\cdot$ spectrum reservation}
+
+%======================================================================
+\section{Introduction}
+%======================================================================
+
+Disasters such as earthquakes, floods, wildfires and large power outages damage communication infrastructure in geographically correlated ways: many nodes and links fail together, and the data held in datacenters at the affected sites may be lost \cite{rak2021disaster}.
+\DIFdelbegin \DIFdel{Much of the work on disaster resilience in optical networks addresses restoration after the failure \mbox{%DIFAUXCMD
+\cite{zou2021drama,zou2022dramaplus,zou2025dramapro,sahoo2022cooperation}}\hskip0pt%DIFAUXCMD
+.
+When a disaster }\DIFdelend \DIFaddbegin \DIFadd{Optical transport networks can be shared: an infrastructure provider owns the fibers and leases virtual networks to several customers, each of which sees and controls only its own share \mbox{%DIFAUXCMD
+\cite{rfc8453,kaeval2022osaas}}\hskip0pt%DIFAUXCMD
+.
+We consider customers that are cloud providers running datacenters, and call them simply providers.
+When several providers have datacenters at the same site and lease capacity from the same infrastructure, one disaster threatens all of them at once, and the traffic they use to evacuate crosses the same fibers.
+}
+
+\DIFadd{Some disasters }\DIFaddend can be forecast, \DIFdelbegin \DIFdel{the }\DIFdelend \DIFaddbegin \DIFadd{and the interval between the alert and the failure, the }\DIFaddend \emph{warning window}\DIFdelbegin \DIFdel{can instead }\DIFdelend \DIFaddbegin \DIFadd{, can }\DIFaddend be used to \DIFdelbegin \DIFdel{evacuate critical data before the failure \mbox{%DIFAUXCMD
+\cite{evacuation2015rapid,backup2017earlywarning,alertbased2020evacuation,ayoub2021evacuation}}\hskip0pt%DIFAUXCMD
+.
+To our knowledge, neither line of work models several providers with separate views that compete for the same spectrum.
+}%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{This work focuses on that window in an elastic optical network (EON) whose physical infrastructure is shared by several providers.
+Each provider operates a virtual overlay of the physical topology, sees only its own overlay, discovers the threat at its own time and allocates spectrum independently.
+All of them hold critical data at the threatened site and must migrate it before the failure, through links that are partly shared and whose spectrum must be contiguous and identical along each path.
+Along its path, migration competes }\DIFdelend \DIFaddbegin \DIFadd{move critical data away from the threatened site \mbox{%DIFAUXCMD
+\cite{evacuation2015rapid,backup2017earlywarning,alertbased2020evacuation,ayoub2021evacuation}}\hskip0pt%DIFAUXCMD
+.
+On a shared network, this evacuation is harder than on a network run by one operator.
+The migrations of the providers compete with each other and }\DIFaddend with the background traffic that keeps flowing during the \DIFdelbegin \DIFdel{warning windowand with the migration of the other providers}\DIFdelend \DIFaddbegin \DIFadd{window}\DIFaddend .
+A provider could make room for its migration by restricting its own background traffic, but on a shared link the spectrum it frees may simply be taken by another provider's traffic, which it cannot restrict.
+\DIFaddbegin \DIFadd{The outcome of each provider therefore depends on decisions it does not control.
+}\DIFaddend 
+
+\DIFaddbegin \DIFadd{Two lines of work address disasters in optical networks.
+Restoration methods act after the failure: the DRAMA algorithms reconfigure the surviving traffic of one elastic optical network \mbox{%DIFAUXCMD
+\cite{zou2021drama,zou2022dramaplus,zou2025dramapro}}\hskip0pt%DIFAUXCMD
+, and Sahoo et al.\ coordinate datacenter providers and carriers through a third-party mediator that balances resources among them \mbox{%DIFAUXCMD
+\cite{sahoo2022cooperation,sahoo2025postdisaster}}\hskip0pt%DIFAUXCMD
+.
+Evacuation methods act in the warning window, but they optimize the evacuation over one network in which a single operator decides every allocation \mbox{%DIFAUXCMD
+\cite{evacuation2015rapid,backup2017earlywarning,alertbased2020evacuation,ayoub2021evacuation}}\hskip0pt%DIFAUXCMD
+, so spectrum freed for the evacuation stays available to it, which does not hold on a shared link.
+}
+
+\DIFadd{To our knowledge, neither line models several providers that share spectrum during the warning window, see only their own overlays and learn of the threat at different times, with no central controller to arbitrate among them.
+This work addresses that gap.
+}\DIFaddend We ask whether providers that \DIFdelbegin \emph{\DIFdel{cooperate}} %DIFAUXCMD
+\DIFdel{only by exchanging information }\DIFdelend \DIFaddbegin \DIFadd{act together only through information exchange }\DIFaddend can complete more of their migration than providers that act alone.
+We \DIFdelbegin \DIFdel{assume that providers keep control of their own allocations and that the infrastructure owner acts as a neutral carrier, which discloses information but neither allocates nor prioritizes traffic; there is no central allocator.
+By acting alone we mean }\DIFdelend \DIFaddbegin \DIFadd{propose }\DIFaddend \emph{\DIFdelbegin \DIFdel{individual protection}\DIFdelend \DIFaddbegin \DIFadd{cooperative corridor reservation}\DIFaddend }: \DIFdelbegin \DIFdel{a provider protects only the links it can prove it usesby itself.
+The second baseline, the }\emph{\DIFdel{reference}}%DIFAUXCMD
+\DIFdel{, is disaster-aware routing (background traffic avoids the threatened node) without reservation; gains are measured against it unless stated otherwise.
+}%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \DIFadd{on the links of the members' migration paths that the group can prove no outsider uses, using a per-link count of providers disclosed by the infrastructure provider, every member keeps its background traffic out of reserved spectrum.
+}\DIFaddend The contributions of this work are:
+\begin{itemize}[leftmargin=1.2em]
+  \item a \DIFdelbegin \DIFdel{formulation }\DIFdelend \DIFaddbegin \DIFadd{model }\DIFaddend of multi-provider migration in the disaster warning window, with independent discovery, local views and information-only cooperation (Section~\ref{sec:problem});
+  \item \DIFdelbegin \emph{\DIFdel{cooperative corridor protection}}%DIFAUXCMD
+\DIFdel{: on the links of the members' migration paths that the group can prove no outsider uses, every member keeps its background traffic out of reserved spectrum; we size the reservation }\DIFdelend \DIFaddbegin \DIFadd{cooperative corridor reservation, which uses a per-link count of providers to find the links on which a group can provably reserve, with the reservation sized }\DIFaddend to the pending migration \DIFdelbegin \DIFdel{and compare it with fixed fractions }\DIFdelend \DIFaddbegin \DIFadd{or as a fixed fraction }\DIFaddend (Section~\ref{sec:mechanism});
+  \item an evaluation over every subset of cooperating providers in ten random scenarios and at three background loads, against disaster-aware First-Fit \DIFaddbegin \DIFadd{routing (which takes the first candidate path with a free block of slots)}\DIFaddend , fixed reservations and individual \DIFdelbegin \DIFdel{protection}\DIFdelend \DIFaddbegin \DIFadd{reservation}\DIFaddend , and with a shared warning in which the first provider to discover the threat warns the others (Sections~\ref{sec:setup} and~\ref{sec:results}).
+\end{itemize}
+The main finding is that information exchange helps mainly near full participation.
+\DIFdelbegin \DIFdel{A link can be protected }\DIFdelend \DIFaddbegin \DIFadd{Spectrum can be reserved on a link }\DIFaddend only when every provider that uses it belongs to the group, so the gain is small for small groups and grows sharply as the group completes.
+A provider that joins nonetheless raises its own migrated fraction on average at every group size, at the cost of its own background traffic.
+\DIFdelbegin \DIFdel{How much each protected link reserves }\DIFdelend \DIFaddbegin \DIFadd{Per percentage point (pp) of background blocking, cooperative and individual reservation buy about the same migration, so the contribution of cooperation lies in the larger set of links on which a group can provably reserve, which lets it buy much more migration than a provider alone.
+The sizing rule }\DIFaddend matters less: at equal background blocking, sizing the reservation to the pending migration adds only \DIFdelbegin \DIFdel{1.1}\DIFdelend \DIFaddbegin \DIFadd{0.9}\DIFaddend ~pp on average over a fixed fraction\DIFdelbegin \DIFdel{, so the contribution lies in identifying the links a group can provably protect}\DIFdelend .
+With less background traffic the gain shrinks, while its cost in background blocking does not.
+A shared warning adds to the gain at a small background cost, although the provider that gives it loses part of its own migration.
+
+\DIFaddbegin \DIFadd{The rest of this paper is organized as follows.
+}\DIFaddend Section~\ref{sec:background} reviews \DIFdelbegin \DIFdel{elastic optical networks and }\DIFdelend the related work\DIFdelbegin \DIFdel{on disaster resilience, cooperation and information disclosure}\DIFdelend .
+Section~\ref{sec:problem} \DIFdelbegin \DIFdel{formulates the problem }\DIFdelend \DIFaddbegin \DIFadd{describes the system and formalizes the problem, }\DIFaddend and Section~\ref{sec:mechanism} presents the mechanism.
+Section~\ref{sec:setup} describes the simulation setup and \DIFaddbegin \DIFadd{metrics and }\DIFaddend Section~\ref{sec:results} the results.
+Section~\ref{sec:discussion} discusses what they mean for providers and their limitations, and Section~\ref{sec:conclusion} concludes.
+
+%======================================================================
+\section{\DIFdelbegin \DIFdel{Background and related }\DIFdelend \DIFaddbegin \DIFadd{Related }\DIFaddend work}
+\label{sec:background}
+%======================================================================
+
+\DIFdelbegin \subsection{\DIFdel{Elastic optical networks}}
+%DIFAUXCMD
+\addtocounter{subsection}{-1}%DIFAUXCMD
+%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{In an EON, the spectrum of each fiber is divided into narrow frequency slots, and a connection (lightpath) occupies a block of adjacent slots sized to its bit rate \mbox{%DIFAUXCMD
+\cite{jinno2009spectrum,jinno2010distance}}\hskip0pt%DIFAUXCMD
+.
+Routing and spectrum assignment (RSA) must respect two constraints: }\emph{\DIFdel{contiguity}} %DIFAUXCMD
+\DIFdel{(the slots of a connection are adjacent) and }\emph{\DIFdel{continuity}} %DIFAUXCMD
+\DIFdel{(the same slots are used on every link of the path).
+The number of slots also depends on the modulation format, which is limited by the transmission reach: shorter paths can use more efficient formats and therefore fewer slots \mbox{%DIFAUXCMD
+\cite{jinno2010distance}}\hskip0pt%DIFAUXCMD
+.
+First-Fit, which tries candidate paths in order and takes the lowest-indexed block of free slots that fits, is a common baseline because of its simplicity.
+Keeping part of the capacity of a link away from one class of traffic is known as trunk reservation; in flexible-grid networks it has been used to balance blocking among connections of different sizes \mbox{%DIFAUXCMD
+\cite{callegati2014trunk} }\hskip0pt%DIFAUXCMD
+and to define classes of service \mbox{%DIFAUXCMD
+\cite{bonani2018soft}}\hskip0pt%DIFAUXCMD
+.
+Our mechanism uses a reservation of this kind; its novelty lies in where the reservation is legitimate and in who enforces it.
+}%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\subsection{\DIFdel{Disasters and the phases of resilience}}
+%DIFAUXCMD
+\addtocounter{subsection}{-1}%DIFAUXCMD
+%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdelend Disasters differ from isolated failures because they cause concurrent failures of many geographically correlated network elements \cite{rak2021disaster}, so protection schemes designed for single failures, such as dedicated or shared backup path protection \cite{shen2016survivable}, may not suffice.
+\DIFdelbegin \DIFdel{A common abstraction models the disaster as a zone that contains the failed nodes and links \mbox{%DIFAUXCMD
+\cite{zou2021drama,zou2022dramaplus}}\hskip0pt%DIFAUXCMD
+.
+}\DIFdelend Rak et al.\ \cite{rak2021disaster} distinguish proactive methods applied before a disaster, preparedness methods for the short interval between an early alert and the moment the disaster hits, and reactive post-disaster recovery.
+This work belongs to preparedness.
+\DIFaddbegin \DIFadd{Table~\ref{tab:related} compares it with the closest works.
+}\DIFaddend 
+
+\DIFdelbegin \subsection{\DIFdel{Data evacuation in the warning window}}
+%DIFAUXCMD
+\addtocounter{subsection}{-1}%DIFAUXCMD
+\DIFdelend \DIFaddbegin \begin{table}[!tb]
+\centering
+\small
+\caption{\DIFaddFL{Comparison with related work. Phase: when the method acts relative to the failure \mbox{%DIFAUXCMD
+\cite{rak2021disaster} }\hskip0pt%DIFAUXCMD
+(warning: in the warning window; normal: normal operation). Providers: number of independent operators or providers whose allocations the work models. Shared links: whether these providers compete for the same links. View: what each decision maker knows of the network (global: the whole network). Coordination: how the providers interact. Evacuates: whether data is moved away before the failure.}}
+\label{tab:related}
+\setlength{\tabcolsep}{4pt}
+\footnotesize
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+Work & Phase & Providers & Shared links & View & Coordination & Evacuates \\
+\midrule
+Data evacuation \cite{evacuation2015rapid,backup2017earlywarning,alertbased2020evacuation,ayoub2021evacuation} & warning & one & --- & global & --- & yes \\
+DRAMA family \cite{zou2021drama,zou2022dramaplus,zou2025dramapro} & after failure & one & --- & global & --- & no \\
+Sahoo et al.\ \cite{sahoo2022cooperation,sahoo2025postdisaster} & after failure & several & yes & abstracted & mediator & no \\
+Trunk reservation \cite{callegati2014trunk,bonani2018soft} & normal & one & --- & global & --- & no \\
+This work & warning & several & yes & own overlay & information only & yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+\DIFaddend 
+
+The closest line of work uses the warning itself, for example rapid data evacuation in optical cloud networks \cite{evacuation2015rapid}, early-warning data backup between interconnected datacenters \cite{backup2017earlywarning}, alert-based network reconfiguration \cite{alertbased2020evacuation} and online evacuation of virtual machines \cite{ayoub2021evacuation}.
+These works optimize evacuation over one network, without the competing providers and information-only cooperation of our setting.
+
+\DIFdelbegin \subsection{\DIFdel{Post-disaster restoration in EONs}}
+%DIFAUXCMD
+\addtocounter{subsection}{-1}%DIFAUXCMD
+%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{The }\DIFdelend \DIFaddbegin \DIFadd{After the failure, the }\DIFaddend DRAMA family of algorithms \cite{zou2021drama,zou2022dramaplus,zou2025dramapro} defines a mitigation zone around the \DIFdelbegin \DIFdel{disaster zone}\DIFdelend \DIFaddbegin \DIFadd{area hit by the disaster}\DIFaddend .
+Only traffic inside the mitigation zone may be reconfigured, with degraded service, to make room for the traffic hit by the disaster, and the algorithms minimize a penalty for service degradation.
+These algorithms act after the failure; our problem takes place before it, with several providers that have local views.
+
+\DIFdelbegin \subsection{\DIFdel{Cooperation across administrative domains}}
+%DIFAUXCMD
+\addtocounter{subsection}{-1}%DIFAUXCMD
+%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdelend Disasters affect the transport network and the datacenters that depend on it at the same time, which has motivated cooperation between datacenter providers and optical carriers.
+Sahoo et al.\ \cite{sahoo2022cooperation} restore datacenter services after a disaster through a third-party mediator, the Provider Neutral Exchange, which balances resources among datacenter providers that compete for them.
+Carriers evaluate the providers' requests and return feedback without disclosing confidential information such as their topology, and the cooperation improves service restoration.
+A later version \cite{sahoo2025postdisaster} formulates this cooperation as an optimization problem in which the exchange shares only abstracted information.
+Our setting shares the idea that cooperation is limited in what it reveals, but differs in three ways: it takes place in the warning window, no entity decides or balances allocations, and each provider acts only by restricting its own traffic.
+
+\DIFdelbegin \subsection{\DIFdel{Information disclosed by infrastructure owners}}
+%DIFAUXCMD
+\addtocounter{subsection}{-1}%DIFAUXCMD
+%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{Our mechanism }\DIFdelend \DIFaddbegin \DIFadd{Restricting one class of traffic in favor of another is not new in EONs. Keeping part of the capacity of a link away from one class of traffic is known as trunk reservation; in flexible-grid networks it has been used to balance blocking among connections of different sizes \mbox{%DIFAUXCMD
+\cite{callegati2014trunk} }\hskip0pt%DIFAUXCMD
+and to define classes of service \mbox{%DIFAUXCMD
+\cite{bonani2018soft}}\hskip0pt%DIFAUXCMD
+.
+Our mechanism uses a reservation of this kind; its novelty lies in where the reservation is legitimate and in who enforces it.
+}
+
+\DIFadd{Finally, our mechanism }\DIFaddend assumes that the infrastructure \DIFdelbegin \DIFdel{owner }\DIFdelend \DIFaddbegin \DIFadd{provider }\DIFaddend discloses, for each link, either how many providers use it or, when queried by a cooperating group, whether that link is used only by members of the group.
+No standard or established practice provides this disclosure, so it is an assumption of this work.
+It is plausible because the infrastructure \DIFdelbegin \DIFdel{owner }\DIFdelend \DIFaddbegin \DIFadd{provider }\DIFaddend already holds the information and related disclosures exist.
+Shared risk link group (SRLG) information can be collected along a path \cite{rfc8001}, although it is normally not shared with client networks.
+Frameworks for abstraction and control of multi-customer transport networks expose selected, abstracted information to each customer \cite{rfc8453}.
+Operators also offer optical spectrum as a service on open line systems \cite{kaeval2022osaas}; such services usually give each tenant its own part of the spectrum, whereas our model assumes that the spectrum of a link is shared by all providers that use it.
+Neither \DIFdelbegin \DIFdel{form of the disclosure }\DIFdelend \DIFaddbegin \DIFadd{the per-link count nor the one-bit answer }\DIFaddend names tenants directly, but neither is anonymous: a group that contains all providers but one can deduce the overlay of the remaining provider from the counts.
+
+%======================================================================
+\section{\DIFdelbegin \DIFdel{Problem formulation}\DIFdelend \DIFaddbegin \DIFadd{System architecture and problem formalization}\DIFaddend }
+\label{sec:problem}
+%======================================================================
+
+\DIFaddbegin \subsection{\DIFadd{System model}}
+
+\DIFadd{We consider two kinds of actors (Figure~\ref{fig:system}).
+An }\emph{\DIFadd{infrastructure provider}} \DIFadd{(InP) owns the fibers and the optical equipment of an elastic optical network (EON).
+Several }\emph{\DIFadd{cloud providers}} \DIFadd{lease virtual optical networks (overlays) from the InP, carry their own traffic on them and run datacenters; we call them simply }\emph{\DIFadd{providers}}\DIFadd{.
+Each provider sees only its own overlay and allocates spectrum on it independently.
+Overlays overlap, and on a link used by several providers all of them draw from the same spectrum.
+The InP acts as a neutral carrier: it discloses information but neither allocates nor prioritizes traffic, and there is no central controller.
+}
+
+\DIFadd{A disaster is forecast to destroy a site where every provider has a datacenter.
+Each provider must then migrate the critical data stored there, such as storage volumes and virtual-machine images, to a datacenter elsewhere in its overlay before the failure.
+Before any warning, providers may agree to form a group that exchanges information: members share their overlays and, during the warning, their pending migration volumes, and the InP discloses for each link only the number of providers that use it.
+No message carries allocation decisions: each provider still routes and allocates its own requests.
+The rest of this section formalizes these elements.
+}
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[font=\small,x=1.15cm,y=1.0cm,
+    nd/.style={circle,draw,thick,minimum size=6.5mm,inner sep=0pt,fill=white},
+    phys/.style={line width=0.8pt,gray!55},
+    p1/.style={line width=1.8pt,blue!65!black},
+    p2/.style={line width=1.8pt,orange!85!black},
+    lab/.style={font=\scriptsize,fill=white,inner sep=1pt}]
+  % disaster zone
+  \fill[red!8] (0,0) circle (0.75);
+  \draw[red!70!black,dashed,thick] (0,0) circle (0.75);
+  \node[font=\scriptsize,red!60!black,align=center,anchor=north] at (0,-0.8) {disaster\\[-2pt] zone $V_d$};
+  % physical-only links
+  \coordinate (s) at (0,0); \coordinate (a) at (2,1.1); \coordinate (b) at (2,-1.1);
+  \coordinate (c) at (4,1.3); \coordinate (e) at (4,-1.1); \coordinate (f) at (6,1.0); \coordinate (g) at (6,-1.3);
+  \draw[phys] (c) -- (e); \draw[phys] (f) -- (g);
+  % provider 1 (blue) and provider 2 (orange); shared links drawn with both colors
+  \draw[p1,transform canvas={yshift=1.3pt}] (s) -- (a);
+  \draw[p2,transform canvas={yshift=-1.3pt}] (s) -- (a);
+  \draw[p1,transform canvas={xshift=1.3pt}] (a) -- (b);
+  \draw[p2,transform canvas={xshift=-1.3pt}] (a) -- (b);
+  \draw[p2] (s) -- (b); \draw[p2] (b) -- (e); \draw[p2] (e) -- (g);
+  \draw[p1] (a) -- (c); \draw[p1] (c) -- (f);
+  \path (s) -- node[lab,sloped,above=3pt] {$\sigma{=}2$} (a);
+  \path (s) -- node[lab,sloped,below=3pt] {$\sigma{=}1$} (b);
+  \path (a) -- node[lab,right=3pt] {$\sigma{=}2$} (b);
+  % nodes
+  \node[nd,fill=red!20,draw=red!70!black] (S) at (s) {$s$};
+  \node[nd] at (a) {}; \node[nd] at (b) {}; \node[nd] at (c) {}; \node[nd] at (e) {};
+  \node[nd,fill=green!15] at (f) {$d_1$};
+  \node[nd,fill=green!15] at (g) {$d_2$};
+  % datacenters
+  \node[cylinder,shape border rotate=90,draw,fill=gray!15,minimum width=5mm,minimum height=6mm,aspect=0.3,inner sep=0pt,font=\tiny] (dc) at (-1.9,0.3) {DC};
+  \node[font=\scriptsize,align=center,anchor=north] at (-1.9,-0.1) {datacenters of\\[-2pt] providers 1, 2, at $s$};
+  \draw[-{Stealth[length=1.6mm]},gray!60!black] (dc) -- (S);
+  % legend
+  \node[font=\scriptsize,align=left,anchor=north west] at (7.0,1.5)
+    {\textcolor{blue!65!black}{\rule[0.5ex]{4mm}{1.8pt}} overlay of provider 1\\
+     \textcolor{orange!85!black}{\rule[0.5ex]{4mm}{1.8pt}} overlay of provider 2\\
+     \textcolor{gray!55}{\rule[0.5ex]{4mm}{0.8pt}} physical link, no overlay\\[3pt]
+     InP: owns $G$, discloses $\sigma(e)$\\
+     $d_i$: migration destination};
+\end{tikzpicture}
+\caption{\DIFaddFL{System model with two providers. The InP owns the physical network $G$; each provider leases an overlay and sees only its own links. Both providers hold data in the disaster zone $V_d$ and migrate it to $d_1$ and $d_2$. The link sharing $\sigma(e)$ counts the providers that use link $e$: the two overlays share the links drawn in both colors.}}
+\label{fig:system}
+\end{figure}
+
+\DIFaddend \subsection{Physical network and spectrum}
+
+The physical \DIFdelbegin \DIFdel{topology is }\DIFdelend \DIFaddbegin \DIFadd{network is modeled as }\DIFaddend an undirected weighted graph $G=(V,E)$ with link length $\ell:E\to\mathbb{R}_{>0}$.
+Each link $e$ carries $F$ frequency slots of equal width \DIFaddbegin \DIFadd{($F=200$ in our instances)}\DIFaddend , with occupancy vector $\mathbf{x}_e(t)\in\{0,1\}^F$ \DIFdelbegin \DIFdel{; with the most robust modulation format, one slot carries $C$~Gb/s}\DIFdelend \DIFaddbegin \DIFadd{\mbox{%DIFAUXCMD
+\cite{jinno2009spectrum,jinno2010distance}}\hskip0pt%DIFAUXCMD
+}\DIFaddend .
+
+\DIFdelbegin %DIFDELCMD < \begin{definition}[Spectral allocation]
+%DIFDELCMD < %%%
+\DIFdel{An allocation for a }\DIFdelend \DIFaddbegin \DIFadd{A }\DIFaddend request $r$ \DIFdelbegin \DIFdel{of }\DIFdelend \DIFaddbegin \DIFadd{belongs to one provider and is described by its source and destination nodes, its }\DIFaddend bit rate $b_r$\DIFdelbegin \DIFdel{is a }\DIFdelend \DIFaddbegin \DIFadd{, its arrival time and its holding time; it is either a background request or a migration request.
+An allocation for $r$ is a }\DIFaddend pair $(p,[f_\mathrm{s},f_\mathrm{e}])$ \DIFdelbegin \DIFdel{, where $p$ is }\DIFdelend \DIFaddbegin \DIFadd{of }\DIFaddend a simple path \DIFdelbegin \DIFdel{and $[f_\mathrm{s},f_\mathrm{e}]$ is }\DIFdelend \DIFaddbegin \DIFadd{$p$ and }\DIFaddend a block of contiguous slots \DIFdelbegin \DIFdel{, the same }\DIFdelend \DIFaddbegin \DIFadd{$[f_\mathrm{s},f_\mathrm{e}]$ that uses the same slot indices }\DIFaddend on every link of $p$\DIFdelbegin \DIFdel{.
+The number of slots in the block is
+}\begin{displaymath}
+  \DIFdel{n(r,p) = f_\mathrm{e}-f_\mathrm{s}+1 = \left\lceil \frac{b_r}{m(\ell(p))\,C} \right\rceil ,
+}\end{displaymath}%DIFAUXCMD
+\DIFdel{where $\ell(p)=\sum_{e\in p}\ell(e)$ is the length of the path and $m$ is the modulation factor
+}\begin{displaymath}
+  \DIFdel{m(\ell)=
+  \begin{cases}
+    4 & \ell\le 500\ \text{km},\\
+    3 & \ell\le 1000\ \text{km},\\
+    2 & \ell\le 2000\ \text{km},\\
+    1 & \text{otherwise.}
+  \end{cases}
+}\end{displaymath}%DIFAUXCMD
+%DIFDELCMD < \end{definition}
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \DIFadd{, as required by the contiguity and continuity constraints of routing and spectrum assignment (RSA).
+}\DIFaddend 
+
+\DIFdelbegin \DIFdel{In words, $n(r,p)$ is the number of adjacent slots that request $r$ occupies on every link of path $p$: it grows with the bit rate of the request and shrinks as the modulation becomes more efficient .
+The factor $m(\ell(p))$ is the capacity of a slot on path $p$ relative to }\DIFdelend \DIFaddbegin \DIFadd{We consider distance-adaptive modulation \mbox{%DIFAUXCMD
+\cite{jinno2010distance}}\hskip0pt%DIFAUXCMD
+: shorter paths can use more efficient modulation formats and therefore need fewer slots.
+One slot carries $C$~Gb/s with }\DIFaddend the most robust format, and \DIFdelbegin \DIFdel{it decreases with the length of the path \mbox{%DIFAUXCMD
+\cite{jinno2010distance}}\hskip0pt%DIFAUXCMD
+.
+Its }\DIFdelend \DIFaddbegin \DIFadd{$\kappa(\ell)\,C$~Gb/s on a path of length $\ell$, where the modulation factor is
+}\begin{equation}
+  \DIFadd{\kappa(\ell)=
+  \begin{cases}
+    4 & \ell\le 500\ \text{km},\\
+    3 & \ell\le 1000\ \text{km},\\
+    2 & \ell\le 2000\ \text{km},\\
+    1 & \text{otherwise.}
+  \end{cases}
+}\end{equation}
+\DIFadd{The }\DIFaddend four levels can be read as formats carrying one to four bits per symbol (for example, BPSK, QPSK, 8-QAM and 16-QAM); the distance thresholds are a simplified reach model adopted in this work.
+\DIFdelbegin \DIFdel{For the same bit rate, a path with factor $m$ therefore needs about $1/m$ as many slots as a path long enough to require the most robust format}\DIFdelend \DIFaddbegin \DIFadd{A request therefore occupies
+}\begin{equation}
+  \DIFadd{w(r,p) = f_\mathrm{e}-f_\mathrm{s}+1 = \left\lceil \frac{b_r}{\kappa(\ell(p))\,C} \right\rceil
+}\end{equation}
+\DIFadd{adjacent slots on every link of path $p$, where $\ell(p)=\sum_{e\in p}\ell(e)$.
+For example, with $C=12.5$~Gb/s a 200~Gb/s request needs 16 slots on a path longer than 2000~km and 8 slots on a path of 1500~km}\DIFaddend .
+
+A request is accepted at time $t$ if such \DIFdelbegin \DIFdel{a pair }\DIFdelend \DIFaddbegin \DIFadd{an allocation }\DIFaddend exists with every slot free on \DIFdelbegin \DIFdel{every link of $p$ and no link of $p$ }\DIFdelend \DIFaddbegin \DIFadd{links that have not }\DIFaddend failed; otherwise it is blocked.
+There is no queueing and no preemption: an allocation is released only at the end of its holding time or when a link of its path fails.
+
+\subsection{Providers as overlays}
+
+A set $\mathcal{I}=\{1,\dots,I\}$ of providers shares \DIFaddbegin \DIFadd{the physical infrastructure modeled by }\DIFaddend $G$.
+Provider $i$ operates an overlay $G_i=(V_i,E_i)$ with $V_i\subseteq V$ and $E_i\subseteq E$, and every request of $i$ must be routed inside $G_i$.
+\DIFdelbegin \DIFdel{Overlays overlap, yet each provider decides alone.
+}\DIFdelend The spectrum of a link is a single resource shared by all providers that use it\DIFdelbegin \DIFdel{.
+}%DIFDELCMD < 
+
+%DIFDELCMD < \begin{definition}[Link sharing]
+%DIFDELCMD < %%%
+\DIFdel{The number of providers that use link $e$ is }\DIFdelend \DIFaddbegin \DIFadd{, and the number of such providers is the link sharing
+}\DIFaddend \begin{equation}
+  \sigma(e) = \bigl|\{\,i\in\mathcal{I} : e\in E_i\,\}\bigr| .
+\end{equation}
+\DIFdelbegin %DIFDELCMD < \end{definition}
+%DIFDELCMD < %%%
+\DIFdelend 
+
+\subsection{Disaster and timeline}
+\label{sec:timeline}
+
+A non-empty set of nodes $V_d\subseteq\bigcap_{i}V_i$\DIFdelbegin \DIFdel{fails, }\DIFdelend \DIFaddbegin \DIFadd{, the }\emph{\DIFadd{disaster zone}}\DIFadd{, fails }\DIFaddend together with its incident links, and $t_d$ is the time of the first failure.
+\DIFdelbegin \DIFdel{Choosing }\DIFdelend \DIFaddbegin \DIFadd{We place }\DIFaddend $V_d$ inside the intersection of the overlays \DIFdelbegin \DIFdel{makes the threat relevant to every provider}\DIFdelend \DIFaddbegin \DIFadd{because we study the case in which the disaster threatens data of every provider, so that every provider has to migrate}\DIFaddend .
+Provider $i$ discovers the threat at its own time $\tau_i<t_d$, \DIFdelbegin \DIFdel{without synchronization with the others, }\DIFdelend and its warning window is $[\tau_i,t_d)$.
+\DIFaddbegin \DIFadd{Discovery is not synchronized because each provider learns of the threat through its own monitoring and decision process, and providers are not assumed to warn each other; a shared warning is evaluated separately in Section~\ref{sec:warning}.
+}\DIFaddend Before $\tau_i$, \DIFdelbegin \DIFdel{it }\DIFdelend \DIFaddbegin \DIFadd{a provider }\DIFaddend operates normally; from $\tau_i$ on, it switches to disaster-aware routing and starts migrating \DIFaddbegin \DIFadd{its critical data out of $V_d$}\DIFaddend ; after $t_d$, whatever was not migrated is lost.
+\emph{Disaster-aware routing} keeps the traffic that does not need $V_d$ away from it: requests that neither start nor end in $V_d$ use only paths that avoid it, while migration, which starts in $V_d$, may use any path of the overlay.
+Figure~\ref{fig:timeline} illustrates the timeline: the warning windows have different lengths, and the providers that discover the threat late have little time left to migrate.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[x=1.15cm,y=0.55cm,font=\small]
+  % time axis
+  \draw[-{Stealth[length=2.2mm]}] (0,0) -- (11.2,0) node[right] {$t$};
+  \draw (0,0.15) -- (0,-0.15) node[below] {$0$};
+  % discovery times
+  \foreach \x in {3.6,4.3,5.0,5.4,6.1} {
+    \draw (\x,0.15) -- (\x,-0.15);
+  }
+  \node[below] at (3.6,-0.15) {$\tau_{(1)}$};
+  \node[below] at (6.1,-0.15) {$\tau_{(5)}$};
+  \node[below] at (4.85,-0.25) {$\cdots$};
+  % failure
+  \draw[very thick,red!75!black] (9.6,0.5) -- (9.6,-0.5) node[below] {$t_d$};
+  % provider windows
+  \foreach \x/\y/\l in {3.6/1.2/1,4.3/2.1/2,5.0/3.0/3,5.4/3.9/4,6.1/4.8/5} {
+    \fill[blue!12] (\x,\y-0.3) rectangle (9.6,\y+0.3);
+    \draw[blue!60!black] (\x,\y-0.3) rectangle (9.6,\y+0.3);
+    \draw[gray!70] (0,\y) -- (\x,\y);
+    \node[left,font=\scriptsize] at (0,\y) {provider \l};
+  }
+  \node[font=\scriptsize,gray!50!black] at (1.8,5.55) {normal operation};
+  \node[font=\scriptsize,blue!50!black,align=center] at (7.6,5.75) {warning window $[\tau_i,t_d)$:\\[-1pt] disaster-aware routing, migration};
+  \node[font=\scriptsize,red!60!black,align=left,anchor=west] at (9.75,3.0) {$V_d$ fails;\\[-1pt] data not yet\\[-1pt] migrated is lost};
+\end{tikzpicture}
+\caption{Timeline. Providers discover the threat at independent times $\tau_i$ ($\tau_{(j)}$ is the $j$-th discovery) and migrate until the failure at $t_d$. A member of \DIFdelbeginFL \DIFdelFL{$K$ }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{a cooperating group }\DIFaddendFL joins \DIFdelbeginFL \DIFdelFL{the cooperation, and its migration path becomes protectable, }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{it }\DIFaddendFL at its own $\tau_i$ \DIFaddbeginFL \DIFaddFL{(Sections~\ref{sec:independence} and~\ref{sec:mechanism})}\DIFaddendFL .\DIFdelbeginFL \DIFdelFL{All metrics except the spectrum usage $U$ are measured over the warning windows.}\DIFdelendFL }
+\label{fig:timeline}
+\end{figure}
+
+\subsection{Migration}
+
+Provider $i$ holds critical data at $s_i\in V_d$ and migrates it to a destination $d_i\in V_i\setminus V_d$.
+In our instances, $d_i$ is the node of $G_i$ farthest from $V_d$ in shortest-path length (in km) over the physical topology, which keeps the data away from a possible extension of the damaged area.
+Migration is carried by many connection requests, each held for a holding time of mean $h$.
+\DIFdelbegin \DIFdel{Let $D_i$ be the volume to migrate and }\DIFdelend \DIFaddbegin \DIFadd{The datacenter holds more data than must be saved: $D_i$ is the volume of critical data, which the provider migrates first; once it has migrated $D_i$, it keeps evacuating data of lower priority at the same rate until $t_d$. A provider }\emph{\DIFadd{completes its migration}} \DIFadd{when it has migrated $D_i$.
+Let }\DIFaddend $M_i(t)$ \DIFaddbegin \DIFadd{be }\DIFaddend the volume credited to the migration requests accepted until $t$, where each accepted request of bit rate $b_r$ is credited with $b_r h$ when it is accepted.
+Requests accepted less than about $h$ before $t_d$ are credited in full although the failure interrupts them, which overstates $M_i(t_d)$ by a relative amount of at most about $h/(t_d-\tau_i)$, below 1\%.
+\DIFaddbegin \DIFadd{The }\emph{\DIFadd{migrated fraction}} \DIFadd{of provider $i$ and its mean over a set of providers $S$ are
+}\begin{equation}
+  \DIFadd{\eta_i=\min\!\left(1,\frac{M_i(t_d)}{D_i}\right),\qquad
+  \eta(S)=\frac{1}{|S|}\sum_{i\in S}\eta_i .
+}\end{equation}
+\DIFaddend 
+
+Migration requests originate at $s_i\in V_d$, so they must use the links incident to $V_d$, which we call \emph{exit links}.
+Once a provider has discovered the threat, its background requests no longer pass through $V_d$; only requests that start or end there still use the exit links.
+Migration thus competes with other migrations on the exit links and with background traffic along the rest of its path. In the two scenarios we inspected with all providers cooperating, migration holds most of the occupied spectrum on the exit links (Section~\ref{sec:gain}).
+
+\subsection{Independence and cooperation}
+\DIFaddbegin \label{sec:independence}
+\DIFaddend 
+
+\DIFdelbegin %DIFDELCMD < \begin{definition}[Independent action]
+%DIFDELCMD < %%%
+\DIFdel{Each }\DIFdelend \DIFaddbegin \emph{\DIFadd{Independent action}} \DIFadd{means that each }\DIFaddend provider is a separate agent.
+There is no central \DIFdelbegin \DIFdel{allocator }\DIFdelend \DIFaddbegin \DIFadd{controller }\DIFaddend and no joint allocation over $\bigcup_i G_i$\DIFdelbegin \DIFdel{.
+The decisions of }\DIFdelend \DIFaddbegin \DIFadd{: the decisions of provider }\DIFaddend $i$ depend only on $G_i$, on the occupancy of the links it uses and on the information it holds.
+\DIFdelbegin %DIFDELCMD < \end{definition}
+%DIFDELCMD < %%%
+\DIFdelend 
+
+\DIFdelbegin %DIFDELCMD < \begin{definition}[Cooperation]
+%DIFDELCMD < %%%
+\DIFdel{A }\DIFdelend \DIFaddbegin \DIFadd{Within this independence, a }\DIFaddend subset $K\subseteq\mathcal{I}$ \DIFdelbegin \DIFdel{is }\DIFdelend \DIFaddbegin \DIFadd{of providers may }\DIFaddend \emph{\DIFdelbegin \DIFdel{cooperating}\DIFdelend \DIFaddbegin \DIFadd{cooperate}\DIFaddend } \DIFdelbegin \DIFdel{if its members share }\DIFdelend \DIFaddbegin \DIFadd{by sharing }\DIFaddend information about their overlays and migrations\DIFdelbegin \DIFdel{.
+Providers }\DIFdelend \DIFaddbegin \DIFadd{, while the providers }\DIFaddend outside $K$ (\emph{outsiders}) keep a strictly local view.
+Cooperation does not merge overlays and does not transfer the right to allocate spectrum: each $i\in K$ keeps acting only on $G_i$.
+\DIFdelbegin \DIFdel{A provider joins the cooperation at its discovery time $\tau_i$; the }\DIFdelend \DIFaddbegin \DIFadd{The }\DIFaddend membership of $K$ is agreed before the warning\DIFdelbegin \DIFdel{.
+}%DIFDELCMD < \end{definition}
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \DIFadd{, and each member joins the cooperation at its own discovery time $\tau_i$.
+}\DIFaddend 
+
+\DIFdelbegin \subsection{\DIFdel{Metrics}}
+%DIFAUXCMD
+\addtocounter{subsection}{-1}%DIFAUXCMD
+%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{Except for the spectrum usage $U$ defined below, all metrics are measured over the warning windows.
+Let $\mathcal{R}_\mathrm{n}$ be the background requests of each provider $i$ created in its own window $[\tau_i,t_d)$, and $\mathcal{R}_\mathrm{m}$ the migration requests, which are all created in that window by definition.
+Restricted to the requests of one provider $i$, the same rates are written $B_{\mathrm{n},i}$ and $B_{\mathrm{m},i}$.
+The background, migration and overall blocking rates are
+}\begin{gather*}
+  \DIFdel{B_\mathrm{n}=\frac{|\{r\in\mathcal{R}_\mathrm{n}:\ r \text{ blocked}\}|}{|\mathcal{R}_\mathrm{n}|},\qquad
+  B_\mathrm{m}=\frac{|\{r\in\mathcal{R}_\mathrm{m}:\ r \text{ blocked}\}|}{|\mathcal{R}_\mathrm{m}|},}\\
+  \DIFdel{B=\frac{|\{r\in\mathcal{R}_\mathrm{n}\cup\mathcal{R}_\mathrm{m}:\ r \text{ blocked}\}|}{|\mathcal{R}_\mathrm{n}\cup\mathcal{R}_\mathrm{m}|},
+}\end{gather*}%DIFAUXCMD
+\DIFdel{and the corresponding availability is $A=1-B$ (and likewise $A_\mathrm{n}$ and $A_\mathrm{m}$).
+Availability here means one minus the blocking rate, not classical two-terminal availability.
+These rates count requests; since large requests are harder to place, they do not measure blocked bit rate.
+The migrated fraction of provider $i$ and its mean over a set of providers $S$ are
+}\begin{displaymath}
+  \DIFdel{\eta_i=\min\!\left(1,\frac{M_i(t_d)}{D_i}\right),\qquad
+  \eta(S)=\frac{1}{|S|}\sum_{i\in S}\eta_i .
+}\end{displaymath}%DIFAUXCMD
+\DIFdel{We report $\eta(\mathcal{I})$ for the whole network, $\eta(K)$ for the members and $\eta(\mathcal{I}\setminus K)$ for the outsiders (reported only for $K\neq\mathcal{I}$), together with the overall, background and migration blocking of each group.
+Finally, the spectrum usage $U$ is the fraction of the slot-time of all links occupied by accepted connections over $[\min_i\tau_i,t_d)$; a reservation that is not used by migration shows up as a lower $U$.
+}%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdelend \subsection{Problem statement}
+
+\noindent\begin{minipage}{\linewidth}
+\begin{problem}[Migration in the warning window]
+\hfill
+\begin{description}[leftmargin=1.6cm,style=nextline]
+  \item[Given]
+  a physical graph $G=(V,E)$ with $F$ slots per link;
+  providers $\mathcal{I}$ with overlays $G_i$;
+  a disaster \DIFdelbegin \DIFdel{set }\DIFdelend \DIFaddbegin \DIFadd{zone }\DIFaddend $V_d\subseteq\bigcap_i V_i$ failing at $t_d$;
+  for each provider, a volume $D_i$ at $s_i\in V_d$, a destination $d_i$ and a discovery time $\tau_i<t_d$;
+  background traffic on every overlay;
+  a cooperating subset $K$ that exchanges information;
+  contiguous and continuous spectrum allocation with \DIFdelbegin \DIFdel{distance-dependent }\DIFdelend \DIFaddbegin \DIFadd{distance-adaptive }\DIFaddend modulation.
+  \item[Find]
+  for each provider, independently and from $\tau_i$ on, path and spectrum allocations in $G_i$ for its migration and its background traffic.
+  \item[Such that]
+  the migrated fraction $\eta(\mathcal{I})$ is as large as possible for a given increase in the background blocking $B_\mathrm{n}$\DIFaddbegin \DIFadd{, the fraction of background requests created in the warning windows that are blocked (Section~\ref{sec:setup})}\DIFaddend .
+  \item[Under]
+  independent action, independent discovery, local views by default, information-only cooperation and a single spectrum per link shared by all of its users.
+\end{description}
+\end{problem}
+\end{minipage}
+\medskip
+
+We evaluate every subset $K$, since the problem does not assume which providers agree to cooperate.
+We also ask whether a provider migrates more by joining a group; the results evaluate this property, and the mechanism does not guarantee it.
+
+%======================================================================
+\section{Cooperative corridor \DIFdelbegin \DIFdel{protection}\DIFdelend \DIFaddbegin \DIFadd{reservation}\DIFaddend }
+\label{sec:mechanism}
+%======================================================================
+
+As \DIFdelbegin \DIFdel{noted in the introduction}\DIFdelend \DIFaddbegin \DIFadd{previously discussed}\DIFaddend , the spectrum a provider frees on a shared link by restricting its own background traffic may be taken by another provider's traffic.
+\DIFdelbegin \DIFdel{Protection }\DIFdelend \DIFaddbegin \DIFadd{Reserving spectrum for migration }\DIFaddend is therefore worthwhile only on links where every user is willing to restrict itself.
+\DIFaddbegin \DIFadd{Our mechanism reserves part of the spectrum of such links: on a }\emph{\DIFadd{reserved link}}\DIFadd{, the background requests of the members may not use the reserved slots, while migration may use any free slot.
+We use }\emph{\DIFadd{reservation}} \DIFadd{rather than }\emph{\DIFadd{protection}}\DIFadd{, which in survivable networks denotes backup capacity against failures \mbox{%DIFAUXCMD
+\cite{shen2016survivable}}\hskip0pt%DIFAUXCMD
+.
+}\DIFaddend Figure~\ref{fig:mechanism} shows how a group widens the set of \DIFdelbegin \DIFdel{such links }\DIFdelend \DIFaddbegin \DIFadd{links on which it can reserve }\DIFaddend and how a \DIFdelbegin \DIFdel{protected }\DIFdelend \DIFaddbegin \DIFadd{reserved }\DIFaddend link divides its spectrum.
+
+\begin{figure}[!t]
+\centering
+\begin{subfigure}[b]{0.58\textwidth}
+\centering
+\DIFdelbeginFL %DIFDELCMD < \begin{tikzpicture}[font=\small,
+%DIFDELCMD <     nd/.style={circle,draw,thick,minimum size=7mm,inner sep=0pt},
+%DIFDELCMD <     prot/.style={line width=2.4pt,blue!65!black},
+%DIFDELCMD <     shared/.style={line width=1.2pt,gray!60,dashed},
+%DIFDELCMD <     lab/.style={font=\scriptsize,fill=white,inner sep=1pt,text=black}]
+%DIFDELCMD <   \node[nd,fill=red!20,draw=red!70!black] (s) at (0,0) {$s$};
+%DIFDELCMD <   \node[font=\scriptsize,red!60!black,left=2pt of s] {$V_d$};
+%DIFDELCMD <   \node[nd] (w) at (2.7,0) {$w$};
+%DIFDELCMD <   \node[nd] (a) at (4.6,1.5) {$u$};
+%DIFDELCMD <   \node[nd] (b) at (4.6,-1.5) {$v$};
+%DIFDELCMD <   \node[nd,fill=green!15] (d) at (7.0,0) {$d_A$};
+%DIFDELCMD <   \draw[shared] (s) -- node[lab,above=2pt] {$\sigma{=}3$: A, B, C} (w);
+%DIFDELCMD <   \draw[prot] (w) -- node[lab,sloped,above=2pt] {$\sigma{=}2$: A, B} (a);
+%DIFDELCMD <   \draw[prot] (a) -- node[lab,sloped,above=2pt] {$\sigma{=}1$: A} (d);
+%DIFDELCMD <   \draw[shared] (w) -- node[lab,sloped,below=2pt] {$\sigma{=}2$: B, C} (b);
+%DIFDELCMD <   \draw[shared] (b) -- node[lab,sloped,below=2pt] {$\sigma{=}2$: A, C} (d);
+%DIFDELCMD <   \node[font=\scriptsize,align=left,anchor=north west] at (-0.6,-2.35)
+%DIFDELCMD <     {Providers A, B, C; $K=\{A,B\}$; main path of $A$: $s,w,u,d_A$.\\
+%DIFDELCMD <      \textcolor{blue!65!black}{\rule[0.5ex]{4mm}{2pt}} exclusive to $K$: protected\\
+%DIFDELCMD <      \textcolor{gray}{\rule[0.5ex]{1.5mm}{1pt}\,\rule[0.5ex]{1.5mm}{1pt}} shared with $C$: not protected};
+%DIFDELCMD < \end{tikzpicture}
+%DIFDELCMD < %%%
+\DIFdelendFL \DIFaddbeginFL \begin{tikzpicture}[font=\small,
+    nd/.style={circle,draw,thick,minimum size=7mm,inner sep=0pt},
+    prot/.style={line width=2.4pt,blue!65!black},
+    shared/.style={line width=1.2pt,gray!60,dashed},
+    lab/.style={font=\scriptsize,fill=white,inner sep=1pt,text=black}]
+  \node[nd,fill=red!20,draw=red!70!black] (s) at (0,0) {$s$};
+  \node[font=\scriptsize,red!60!black,left=2pt of s] {$V_d$};
+  \node[nd] (w) at (2.7,0) {$w$};
+  \node[nd] (a) at (4.6,1.5) {$u$};
+  \node[nd] (b) at (4.6,-1.5) {$v$};
+  \node[nd,fill=green!15] (d) at (7.0,0) {$d_A$};
+  \draw[shared] (s) -- node[lab,above=2pt] {$\sigma{=}3$: A, B, C} (w);
+  \draw[prot] (w) -- node[lab,sloped,above=2pt] {$\sigma{=}2$: A, B} (a);
+  \draw[prot] (a) -- node[lab,sloped,above=2pt] {$\sigma{=}1$: A} (d);
+  \draw[shared] (w) -- node[lab,sloped,below=2pt] {$\sigma{=}2$: B, C} (b);
+  \draw[shared] (b) -- node[lab,sloped,below=2pt] {$\sigma{=}2$: A, C} (d);
+  \node[font=\scriptsize,align=left,anchor=north west] at (-0.6,-2.35)
+    {Providers A, B, C; $K=\{A,B\}$; main path of $A$: $s,w,u,d_A$.\\
+     \textcolor{blue!65!black}{\rule[0.5ex]{4mm}{2pt}} exclusive to $K$: reserved\\
+     \textcolor{gray}{\rule[0.5ex]{1.5mm}{1pt}\,\rule[0.5ex]{1.5mm}{1pt}} shared with $C$: not reserved};
+\end{tikzpicture}
+\DIFaddendFL \caption{Which links are \DIFdelbeginFL \DIFdelFL{protected}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{reserved}\DIFaddendFL }
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.38\textwidth}
+\centering
+\begin{tikzpicture}[font=\small,x=0.42cm,y=0.42cm,
+    bg/.style={fill=orange!55},
+    mig/.style={fill=blue!35,postaction={pattern=dots,pattern color=blue!70!black}}]
+  % spectrum bar of link (w,u), F slots, slot 1 at the bottom
+  \foreach \i in {0,...,15} \draw[gray!60] (0,\i) rectangle (1.6,\i+1);
+  \foreach \i in {0,1,6,7,8} \fill[bg] (0,\i) rectangle (1.6,\i+1);
+  \foreach \i in {2,3,4} \fill[mig] (0,\i) rectangle (1.6,\i+1);
+  \fill[pattern=north east lines,pattern color=blue!70!black] (0,11) rectangle (1.6,16);
+  \draw[thick] (0,0) rectangle (1.6,16);
+  \draw[decorate,decoration={brace,amplitude=4pt}] (1.8,16) -- node[right=4pt,font=\scriptsize,align=left] {$R_e(t)$ reserved:\\ closed to background} (1.8,11);
+  \draw[decorate,decoration={brace,amplitude=4pt}] (1.8,10.9) -- node[right=4pt,font=\scriptsize,align=left] {background of\\ $A$ and $B$\\ and migration} (1.8,0);
+  \node[font=\scriptsize,above] at (0.8,16) {slot $F$};
+  \node[font=\scriptsize,below] at (0.8,0) {slot 1};
+  \fill[bg] (-0.2,-2.0) rectangle (0.4,-1.4);
+  \node[font=\scriptsize,anchor=west] at (0.4,-1.7) {background};
+  \fill[mig] (5.0,-2.0) rectangle (5.6,-1.4);
+  \node[font=\scriptsize,anchor=west] at (5.6,-1.7) {migration};
+\end{tikzpicture}
+\caption{Spectrum of a \DIFdelbeginFL \DIFdelFL{protected }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{reserved }\DIFaddendFL link}
+\end{subfigure}
+\caption{Cooperative corridor \DIFdelbeginFL \DIFdelFL{protection}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{reservation}\DIFaddendFL . (a) The \DIFdelbeginFL \DIFdelFL{infrastructure owner }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{InP }\DIFaddendFL discloses only $\sigma(e)$; a link is exclusive to $K$ when the number of members of $K$ that use it equals $\sigma(e)$. Alone, $A$ could prove only $(u,d_A)$ exclusive; with $B$ in the group, $(w,u)$ \DIFaddbeginFL \DIFaddFL{can }\DIFaddendFL also \DIFdelbeginFL \DIFdelFL{becomes protectable}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{be reserved}\DIFaddendFL , while the exit link $(s,w)$ \DIFdelbeginFL \DIFdelFL{stays unprotected }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{cannot }\DIFaddendFL because $C$ uses it. (b) On a \DIFdelbeginFL \DIFdelFL{protected }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{reserved }\DIFaddendFL link, background requests of the members may not use the top $R_e(t)$ slots until $t_d$; migration may use any free slot.}
+\label{fig:mechanism}
+\end{figure}
+
+\subsection{Knowledge model and exclusive links}
+
+We assume that the \DIFdelbegin \DIFdel{infrastructure owner }\DIFdelend \DIFaddbegin \DIFadd{InP }\DIFaddend discloses the count $\sigma(e)$ for every link, without tenant identities, and that the \DIFdelbegin \DIFdel{owner }\DIFdelend \DIFaddbegin \DIFadd{InP }\DIFaddend and the members report truthfully.
+Members share their overlays, so for each link they know how many of \emph{them} use it.
+
+\DIFdelbegin %DIFDELCMD < \begin{definition}[Link exclusive to a group]
+%DIFDELCMD < %%%
+\DIFdel{A }\DIFdelend \DIFaddbegin \DIFadd{With this information, a group $S\subseteq\mathcal{I}$ can tell whether a }\DIFaddend link $e$ is \DIFdelbegin \DIFdel{exclusive to a group $S\subseteq\mathcal{I}$ if
+}\begin{displaymath}
+  \DIFdel{\bigl|\{\,i\in S : e\in E_i\,\}\bigr| = \sigma(e) > 0 ,
+}\end{displaymath}%DIFAUXCMD
+\DIFdelend \DIFaddbegin \emph{\DIFadd{exclusive}} \DIFadd{to it, }\DIFaddend that is, \DIFdelbegin \DIFdel{every provider that uses }\DIFdelend \DIFaddbegin \DIFadd{used only by its members, by comparing the number of members that use }\DIFaddend $e$ \DIFdelbegin \DIFdel{belongs to $S$.
+}%DIFDELCMD < \end{definition}
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \DIFadd{with the disclosed count:
+}\begin{equation}
+  \DIFadd{\bigl|\{\,i\in S : e\in E_i\,\}\bigr| = \sigma(e) > 0 .
+}\end{equation}
+\DIFaddend 
+
+A single provider can prove exclusivity only for the links it uses alone ($\sigma(e)=1$).
+A cooperating group can additionally prove it for links shared only among its members, and the number of such links grows with the group.
+Equivalently, the \DIFdelbegin \DIFdel{infrastructure owner }\DIFdelend \DIFaddbegin \DIFadd{InP }\DIFaddend may answer, for each link, whether it is used only by members of $K$.
+This answer reveals a single bit instead of a count, but the \DIFdelbegin \DIFdel{infrastructure owner }\DIFdelend \DIFaddbegin \DIFadd{InP }\DIFaddend must then know the membership of $K$ and be queried again whenever a provider joins.
+Both forms identify the same set of exclusive links, so they lead to the same \DIFdelbegin \DIFdel{protected }\DIFdelend \DIFaddbegin \DIFadd{reserved }\DIFaddend links and to the same results.
+
+\subsection{\DIFdelbegin \DIFdel{Protected }\DIFdelend \DIFaddbegin \DIFadd{Reserved }\DIFaddend links}
+
+The migration \emph{corridor} of a provider is the set of links on its main migration path, \DIFdelbegin \DIFdel{the first candidate path }\DIFdelend \DIFaddbegin \DIFadd{its shortest path in length }\DIFaddend from $s_i$ to $d_i$ \DIFdelbegin \DIFdel{.
+The set of protected links is recomputed whenever a provider joins}\DIFdelend \DIFaddbegin \DIFadd{(the first of its candidate paths, Section~\ref{sec:setup})}\DIFaddend .
+A link is \DIFdelbegin \DIFdel{protected }\DIFdelend \DIFaddbegin \DIFadd{reserved at time $t<t_d$ }\DIFaddend if it lies on the corridor of a member that has joined \DIFaddbegin \DIFadd{by $t$ }\DIFaddend and is exclusive to the members that have joined \DIFdelbegin \DIFdel{so far, so }\DIFdelend \DIFaddbegin \DIFadd{by $t$.
+The set of reserved links is therefore recomputed whenever a provider joins, and }\DIFaddend a link shared with a member that has not yet discovered the threat \DIFdelbegin \DIFdel{stays unprotected }\DIFdelend \DIFaddbegin \DIFadd{is not reserved }\DIFaddend until that member joins.
+\DIFdelbegin \DIFdel{Protection }\DIFdelend \DIFaddbegin \DIFadd{The reservation }\DIFaddend is active only until $t_d$ and never applies to migration requests.
+Because a \DIFdelbegin \DIFdel{protected }\DIFdelend \DIFaddbegin \DIFadd{reserved }\DIFaddend link is used only by members of $K$, every background request that crosses it belongs to a member.
+Each member therefore restricts only its own traffic, as independent action requires, and outsiders are never restricted.
+
+\subsection{Demand-driven reservation}
+
+On a \DIFdelbegin \DIFdel{protected }\DIFdelend \DIFaddbegin \DIFadd{reserved }\DIFaddend link, background requests may not use the top $R_e(t)$ slots; migration requests may use any free slot.
+Background requests whose only free blocks lie inside the reserved part take another candidate path or are blocked; since a path uses the same slots on every link, a path that crosses several \DIFdelbegin \DIFdel{protected }\DIFdelend \DIFaddbegin \DIFadd{reserved }\DIFaddend links loses the largest of their reservations.
+The \emph{claimants} of a \DIFdelbegin \DIFdel{protected }\DIFdelend \DIFaddbegin \DIFadd{reserved }\DIFaddend link $e$, $\mathrm{cl}(e)$, are the members whose corridor contains it.
+Each claimant $o$ asks for the slots it would need to finish before the failure:
+\DIFdelbegin \begin{displaymath}
+  \DIFdel{\nu_o(t) = \left\lceil \frac{\bigl(D_o-M_o(t)\bigr)^{+}}{(t_d-t)\; m_o\,C} \right\rceil ,
+  \qquad
+  R_e(t)=\min\Bigl(F,\ \max_{o \in \mathrm{cl}(e)} \nu_o(t)\Bigr),
+}\end{displaymath}%DIFAUXCMD
+\DIFdelend \DIFaddbegin \begin{equation}
+  \DIFadd{\nu_o(t) = \left\lceil \frac{\bigl(D_o-M_o(t)\bigr)^{+}}{(t_d-t)\; \kappa_o\,C} \right\rceil ,
+  \qquad
+  R_e(t)=\min\Bigl(F,\ \max_{o \in \mathrm{cl}(e)} \nu_o(t)\Bigr),
+}\end{equation}\DIFaddend 
+where $(x)^{+}=\max(x,0)$ and \DIFdelbegin \DIFdel{$m_o$ }\DIFdelend \DIFaddbegin \DIFadd{$\kappa_o$ }\DIFaddend is the modulation factor of the claimant's main path.
+The ratio $(D_o-M_o(t))^{+}/(t_d-t)$ is the throughput the claimant still needs until $t_d$.
+If migration were accepted at exactly that throughput, its mean occupied bandwidth would equal that throughput by Little's law \cite{little1961}: each request occupies $b_r$ for a mean time $h$ and delivers $b_r h$. Dividing by the capacity of one slot, \DIFdelbegin \DIFdel{$m_o C$}\DIFdelend \DIFaddbegin \DIFadd{$\kappa_o C$}\DIFaddend , converts this bandwidth into slots.
+The rule is a heuristic.
+Migration is offered at more than the needed throughput, so its actual occupancy differs; the window is short and the needed throughput changes over time; and contiguity and the rounding of \DIFdelbegin \DIFdel{$n(r,p)$ }\DIFdelend \DIFaddbegin \DIFadd{$w(r,p)$ }\DIFaddend are ignored.
+The reservation grows when the claimant falls behind, shrinks as it progresses and disappears once it has migrated $D_o$; for a claimant that has not finished, $\nu_o$ grows without bound as $t$ approaches $t_d$, so $R_e$ reaches $F$ before the failure.
+The reservation is large from the start: when a claimant joins, \DIFdelbegin \DIFdel{$\nu_o=D_o/((t_d-\tau_o)\,m_o C)$}\DIFdelend \DIFaddbegin \DIFadd{$\nu_o=D_o/((t_d-\tau_o)\,\kappa_o C)$}\DIFaddend , on average about 60 slots for a main path with modulation factor 2 and 120 slots with factor 1 in our scenarios, that is, 30 to 60\% of $F$.
+A link with several claimants reserves the largest of their needs, which serves the neediest claimant without adding the needs of all; we chose the maximum for simplicity.
+The only additional information a member reveals to the group is its pending volume, which it updates as its migration progresses.
+
+We also evaluate a \emph{fixed reservation} $R_e=\lceil \rho F\rceil$ on the same \DIFdelbegin \DIFdel{protected }\DIFdelend \DIFaddbegin \DIFadd{reserved }\DIFaddend links, for a fraction $\rho$ chosen in advance.
+It does not adapt to the migration and needs no exchange of pending volumes; it is a simpler alternative, and its \DIFdelbegin \DIFdel{three }\DIFdelend \DIFaddbegin \DIFadd{five }\DIFaddend values map the trade-off between migration and background blocking.
+
+\subsection{Individual \DIFdelbegin \DIFdel{protection}\DIFdelend \DIFaddbegin \DIFadd{reservation}\DIFaddend }
+
+To separate the effect of cooperation from the effect of knowing $\sigma(e)$, we also evaluate \emph{individual \DIFdelbegin \DIFdel{protection}\DIFdelend \DIFaddbegin \DIFadd{reservation}\DIFaddend }: every provider that has reached its discovery time \DIFdelbegin \DIFdel{protects }\DIFdelend \DIFaddbegin \DIFadd{reserves on }\DIFaddend the links of its own corridor that it uses alone, with the same reservation rule, whether or not it cooperates.
+Under cooperative \DIFdelbegin \DIFdel{protection}\DIFdelend \DIFaddbegin \DIFadd{reservation}\DIFaddend , by contrast, outsiders \DIFdelbegin \DIFdel{protect }\DIFdelend \DIFaddbegin \DIFadd{reserve }\DIFaddend nothing.
+
+%======================================================================
+\section{\DIFdelbegin \DIFdel{Simulation setup}\DIFdelend \DIFaddbegin \DIFadd{Illustrative numerical examples}\DIFaddend }
+\label{sec:setup}
+%======================================================================
+
+\DIFdelbegin \subsection{\DIFdel{Simulator}}
+%DIFAUXCMD
+\addtocounter{subsection}{-1}%DIFAUXCMD
+%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{We use }\DIFdelend \DIFaddbegin \DIFadd{To assess the performance of the proposed approach, trace-driven simulations were carried out with }\DIFaddend a discrete-event simulator written in Python \DIFdelbegin \DIFdel{with SimPy }\DIFdelend \DIFaddbegin \DIFadd{using the SimPy library}\DIFaddend ~\cite{simpy} and NetworkX~\cite{networkx}; its source code is publicly available~\cite{simulator}.
+\DIFdelbegin \DIFdel{Traffic }\DIFdelend \DIFaddbegin \DIFadd{The traces are synthetic: traffic }\DIFaddend is generated before the simulation and stored with the scenario, so every variant of an experiment processes exactly the same requests at the same times.
+\DIFdelbegin \DIFdel{Since all metricsrefer to requests created before $t_d$, each run starts at the beginning of the traffic and ends at $t_d$; requests created afterwards cannot change the measured results.
+All variants behave identically before the first discovery time, so that interval is simulated once per scenario and shared by all runs}\DIFdelend \DIFaddbegin \DIFadd{The rest of this section describes the network and the scenarios, the traffic, the metrics, the load and the routing, and then the compared variants and the experimental design}\DIFaddend .
+
+\DIFdelbegin \subsection{\DIFdel{Network and scenarios}}
+%DIFAUXCMD
+\addtocounter{subsection}{-1}%DIFAUXCMD
+%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdelend The physical topology is the USNET backbone (Figure~\ref{fig:topology})\DIFdelbegin \DIFdel{, with the link lengths of the topology file in the simulator repository~\mbox{%DIFAUXCMD
+\cite{simulator}}\hskip0pt%DIFAUXCMD
+; Table~\ref{tab:params} lists the simulation parameters}\DIFdelend .
+The modulation factor of a path follows the distance thresholds of Section~\ref{sec:problem}; with these link lengths, most paths use factor 1 or 2.
+Every provider precomputes the $k$ shortest paths by length between each pair of nodes of its overlay: 3 for normal operation and 10 for the warning window.
+
+We generate 10 base scenarios \DIFdelbegin \DIFdel{with independent random draws of }\DIFdelend \DIFaddbegin \DIFadd{that share the disaster location and differ in their }\DIFaddend overlays, failure and discovery times and traffic.
+The disaster \DIFdelbegin \DIFdel{node is }\DIFdelend \DIFaddbegin \DIFadd{is always at }\DIFaddend node 9\DIFdelbegin \DIFdel{in all of them}\DIFdelend , chosen by a balanced minimum-cut analysis of the topology \DIFdelbegin \DIFdel{, and the overlays are redrawn until all of them contain it }\DIFdelend \DIFaddbegin \DIFadd{so that its failure stresses the network; fixing it keeps the scenarios comparable but ties the results to one location (Section~\ref{sec:discussion})}\DIFaddend .
+Each overlay is \DIFdelbegin \DIFdel{the subgraph induced by the nodes }\DIFdelend \DIFaddbegin \DIFadd{built around a center node drawn at random, a different one for each provider.
+It contains every node }\DIFaddend within two hops of \DIFdelbegin \DIFdel{a random center plus a random part of the nodes }\DIFdelend \DIFaddbegin \DIFadd{the center and every physical link between its nodes; a node }\DIFaddend at three hops \DIFdelbegin \DIFdel{; all overlays share at least one node }\DIFdelend \DIFaddbegin \DIFadd{joins with probability $0.5$ to $0.65$, higher for nodes with more neighbors already in the overlay.
+The overlays of a scenario are redrawn until all of them contain node 9 }\DIFaddend and together cover every node.
+
+\begin{figure}[!tb]
+\centering
+\DIFdelbeginFL %DIFDELCMD < \includegraphics[width=0.85\textwidth]{figures/topology.pdf}
+%DIFDELCMD < %%%
+\DIFdelendFL \DIFaddbeginFL \includegraphics[width=0.85\textwidth]{topology.pdf}
+\DIFaddendFL \caption{USNET topology used in all scenarios, with link lengths in km (layout not to scale). Node 9, the disaster node and the site of every datacenter, and its links are in red; all of them are unusable once node 9 fails.}
+\label{fig:topology}
+\end{figure}
+
+\DIFdelbegin %DIFDELCMD < \begin{table}[!tb]
+%DIFDELCMD < \centering
+%DIFDELCMD < \small
+%DIFDELCMD < %%%
+%DIFDELCMD < \caption{%
+{%DIFAUXCMD
+\DIFdelFL{Simulation parameters. On the failure and lead-time rows, ranges in parentheses are the values realized across the 10 base scenarios.}}
+%DIFAUXCMD
+%DIFDELCMD < \label{tab:params}
+%DIFDELCMD < \begin{tabular}{@{}ll@{}}
+%DIFDELCMD < \toprule
+%DIFDELCMD < Parameter & Value \\
+%DIFDELCMD < \midrule
+%DIFDELCMD < Topology & USNET, 24 nodes, 43 links, 250--2600~km (median 1000~km) \\
+%DIFDELCMD < Slots per link, slot capacity & $F=200$, $C=12.5$~Gb/s at modulation factor 1 \\
+%DIFDELCMD < Candidate paths & $k=3$ before $\tau_i$, $k=10$ from $\tau_i$ on (all variants) \\
+%DIFDELCMD < Providers, base scenarios & $I=5$, 10 \\
+%DIFDELCMD < Background arrivals & Poisson, about 156 requests/s over 1200~s \\
+%DIFDELCMD < Offered background load & about 156~Erlangs (78 and 117 in Section~6) \\
+%DIFDELCMD < Bit rate & uniform on $\{100,150,\dots,400\}$~Gb/s \\
+%DIFDELCMD < Holding time & normal, mean $h=1$~s, s.d.\ 0.1~s \\
+%DIFDELCMD < Failure events & node 9 and a random subset of its links; \\
+%DIFDELCMD <  & normal, mean 600~s, s.d.\ 30~s; $t_d$ is the earliest event (531--589~s) \\
+%DIFDELCMD < Lead time $t_d-\tau_i$ & normal, mean 300~s, s.d.\ 45~s (206--372~s) \\
+%DIFDELCMD < Migration volume & $D_i\approx 4.4\times 10^5$~Gb per provider \\
+%DIFDELCMD < Migration requests & about 15--17 per second per provider (base scenario 0) \\
+%DIFDELCMD < \bottomrule
+%DIFDELCMD < \end{tabular}
+%DIFDELCMD < \end{table}
+%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\subsection{\DIFdel{Traffic, disaster and migration}}
+%DIFAUXCMD
+\addtocounter{subsection}{-1}%DIFAUXCMD
+%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \DIFadd{Each scenario also fixes its traffic. }\DIFaddend The background requests of each provider have their source and destination inside its overlay; providers with larger and less shared overlays receive a larger share of the requests.
+The background rate was set for a nominal utilization of 75\%, computed from an assumed mean path length and modulation.
+The first failure event fixes $t_d$; later events fall after $t_d$, when no metric is measured.
+\DIFdelbegin \DIFdel{Warning windows last 298~s on average, and the }\DIFdelend \DIFaddbegin \DIFadd{The }\DIFaddend forecast is perfect: providers know $V_d$ and $t_d$ exactly once they discover the threat.
+
+Every datacenter is at node 9, and each provider migrates to the node of its overlay farthest from node 9 in shortest-path length (km) \DIFaddbegin \DIFadd{over the physical topology}\DIFaddend ; two providers may share the same destination.
+Migration requests have the same bit-rate and holding-time distributions as background traffic.
+\DIFdelbegin \DIFdel{The offered migration is on average about 2.9 times the volume needed (between 1.7 and 3.7 times across providers), and migration accounts for 35\% of the requests in the warning windows.
+Migration requests keep being }\DIFdelend \DIFaddbegin \DIFadd{Since every provider keeps evacuating data of lower priority after its critical data (Section~\ref{sec:problem}), migration requests are }\DIFaddend issued until $t_d$\DIFdelbegin \DIFdel{even after }\DIFdelend \DIFaddbegin \DIFadd{; only the critical volume }\DIFaddend $D_i$ \DIFdelbegin \DIFdel{is reached, so }\DIFdelend \DIFaddbegin \DIFadd{counts in }\DIFaddend $\eta_i$\DIFdelbegin \DIFdel{is capped at~1}\DIFdelend , and a high migration blocking \DIFdelbegin \DIFdel{$B_\mathrm{m}$ }\DIFdelend does not by itself mean a shortfall.
+
+\DIFdelbegin \subsection{\DIFdel{Load}}
+%DIFAUXCMD
+\addtocounter{subsection}{-1}%DIFAUXCMD
+%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{The network }\DIFdelend \DIFaddbegin \DIFadd{Each run is evaluated over the warning windows by its blocking rates and by the migrated fraction of Section~\ref{sec:problem}.
+Let $\mathcal{R}_\mathrm{n}$ be the background requests that each provider creates in its own window $[\tau_i,t_d)$, and $\mathcal{R}_\mathrm{m}$ the migration requests, all of which are created in that window.
+The background, migration and overall blocking rates $B_\mathrm{n}$, $B_\mathrm{m}$ and $B$ are the fractions of $\mathcal{R}_\mathrm{n}$, $\mathcal{R}_\mathrm{m}$ and $\mathcal{R}_\mathrm{n}\cup\mathcal{R}_\mathrm{m}$ that are blocked; restricted to the requests of one provider $i$, they are written $B_{\mathrm{n},i}$ and $B_{\mathrm{m},i}$.
+When the warning windows of the compared variants differ, as with the shared warning, background blocking is compared over the common window $[\min_i\tau_i,t_d)$ and written $B_\mathrm{n}^\mathrm{c}$; with a shared warning, every provider's window is the common one.
+The corresponding availability is $A=1-B$ (and likewise $A_\mathrm{n}$ and $A_\mathrm{m}$); availability here means one minus the blocking rate, not classical two-terminal availability.
+These rates count requests; since large requests are harder to place, they do not measure blocked bit rate.
+We report the migrated fraction (Section~\ref{sec:problem}) $\eta(\mathcal{I})$ for the whole network, $\eta(K)$ for the members and $\eta(\mathcal{I}\setminus K)$ for the outsiders (reported only for $K\neq\mathcal{I}$), together with the overall, background and migration blocking of each group.
+Finally, the spectrum usage $U$ is the fraction of the slot-time of all links occupied by accepted connections. Unlike the rates, which count the requests of each provider in its own window, $U$ describes links shared by providers whose windows differ, so it is computed over the common window $[\min_i\tau_i,t_d)$, from the first discovery on; a reservation that is not used by migration shows up as a lower $U$.
+}
+
+\DIFadd{By these metrics, the network }\DIFaddend operates under heavy load.
+In the reference, the overall blocking $B$ lies between 0.41 and 0.50 across scenarios and the migration blocking $B_\mathrm{m}$ between 0.58 and 0.70.
+The results describe this regime and should not be generalized to networks with low blocking.
+\DIFdelbegin %DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdelend The overload comes from both background and migration traffic. To test how the results depend on the background part of the load, we also run the whole experiment with 50\% and 75\% of the background requests of each base scenario (about 78 and 117~Erlangs).
+Each request is kept or dropped independently, so the background remains a Poisson process, and the requests kept at 50\% are a subset of those kept at 75\%. The migration traffic, the overlays and the failure and discovery times are unchanged.
+Unless stated otherwise, results refer to the full load of about 156~Erlangs.
+
+\DIFdelbegin \subsection{\DIFdel{Routing}}
+%DIFAUXCMD
+\addtocounter{subsection}{-1}%DIFAUXCMD
+%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \DIFadd{All variants route with the same First-Fit procedure and differ only in disaster awareness and in the reservation.
+}\DIFaddend Before $\tau_i$, provider $i$ routes with First-Fit over its 3 shortest paths.
+From $\tau_i$ on, it uses its 10 shortest paths and, in every variant except the First-Fit baseline, switches to disaster-aware First-Fit (Section~\ref{sec:timeline}).
+Candidate paths are tried in order of length, and the first one with a free contiguous block large enough is used\DIFdelbegin \DIFdel{.
+Corridor protection}\DIFdelend \DIFaddbegin \DIFadd{, at its lowest-indexed position.
+Corridor reservation}\DIFaddend , when enabled, removes the reserved slots of \DIFdelbegin \DIFdel{protected }\DIFdelend \DIFaddbegin \DIFadd{reserved }\DIFaddend links from the blocks available to background requests.
+
+\DIFdelbegin \subsection{\DIFdel{Compared variants and experimental design}}
+%DIFAUXCMD
+\addtocounter{subsection}{-1}%DIFAUXCMD
+%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \DIFadd{These differences define the compared variants, listed in }\DIFaddend Table~\ref{tab:variants}\DIFdelbegin \DIFdel{lists the compared variants.
+}\DIFdelend \DIFaddbegin \DIFadd{.
+The main baseline, the }\emph{\DIFadd{reference}}\DIFadd{, is disaster-aware First-Fit without reservation, which every provider can adopt alone; gains are measured against it unless stated otherwise.
+Acting alone with knowledge of $\sigma(e)$ is represented by individual reservation.
+}\DIFaddend For each of the 10 base scenarios, the cooperative demand-driven reservation is evaluated for all $2^I=32$ cooperating subsets $K\subseteq\mathcal{I}$, from no cooperation to full cooperation.
+The order in which members join is fixed by their discovery times, so we enumerate subsets.
+Variants that do not depend on $K$ produce exactly the same simulation for every subset.
+They are run once and their per-provider results are relabeled for each $K$; we verified this equivalence by running individual \DIFdelbegin \DIFdel{protection }\DIFdelend \DIFaddbegin \DIFadd{reservation }\DIFaddend for both $K=\emptyset$ and $K=\mathcal{I}$.
+The fixed reservation is evaluated only with all providers cooperating.
+\DIFdelbegin \DIFdel{In total, each base scenario requires $32+3+3=38$ runs per load: the cooperative subsets, the three variants that do not depend on $K$, and the three fixed reservations.
+}\DIFdelend Finally, a \emph{shared warning} repeats the reference, individual \DIFdelbegin \DIFdel{protection }\DIFdelend \DIFaddbegin \DIFadd{reservation }\DIFaddend and the cooperative reservation with $K=\mathcal{I}$ when the first provider to discover the threat warns the others: every provider then reacts at $\min_i\tau_i$, and its migration stream, with the same rate and distributions, starts there, so the window of every provider except the first grows while its volume $D_i$ is unchanged.
+
+\DIFdelbegin %DIFDELCMD < \begin{table}[htbp]
+%DIFDELCMD < %%%
+\DIFdelendFL \DIFaddbeginFL \begin{table}[!tb]
+\DIFaddendFL \centering
+\small
+\caption{Compared variants. \DIFaddbeginFL \DIFaddFL{Reservations apply only to the main migration paths. The scope says which links are reserved; the size, how many slots each reserves; $\rho\in\{25,55,70,85,95\}\%$.}\DIFaddendFL }
+\label{tab:variants}
+\DIFdelbeginFL %DIFDELCMD < \begin{tabular}{@{}llc@{}}
+%DIFDELCMD < \toprule
+%DIFDELCMD < Variant & Protection & Depends on $K$ \\
+%DIFDELCMD < \midrule
+%DIFDELCMD < First-Fit & none, not disaster-aware & no \\
+%DIFDELCMD < Reference & none, disaster-aware First-Fit & no \\
+%DIFDELCMD < Demand-driven, individual & links used by one provider only, main path & no \\
+%DIFDELCMD < Demand-driven, cooperative & links exclusive to $K$, main path & yes \\
+%DIFDELCMD < Fixed $\rho$, cooperative & links exclusive to $K$, main path, $\rho\in\{25,55,85\}\%$ & yes (run for $K=\mathcal{I}$) \\
+%DIFDELCMD < \bottomrule
+%DIFDELCMD < \end{tabular}
+%DIFDELCMD < %%%
+\DIFdelendFL \DIFaddbeginFL \setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llllc@{}}
+\toprule
+Variant & Routing & Reservation scope & Reservation size & Depends on $K$ \\
+\midrule
+First-Fit & First-Fit & none & --- & no \\
+Reference & disaster-aware & none & --- & no \\
+Demand-driven, individual & disaster-aware & links used alone & demand-driven & no \\
+Demand-driven, cooperative & disaster-aware & links exclusive to $K$ & demand-driven & yes \\
+Fixed $\rho$, cooperative & disaster-aware & links exclusive to $K$ & $\lceil\rho F\rceil$ & $K=\mathcal{I}$ only \\
+\bottomrule
+\end{tabular}
+\DIFaddendFL \end{table}
+
+\DIFdelbegin \DIFdel{Every variant is }\DIFdelend \DIFaddbegin \DIFadd{In this design, each run simulates one base scenario under one variant once; the simulation is deterministic given the scenario, so the 10 base scenarios play the role of independent replications.
+Each scenario requires $32+3+5=40$ runs per load: the 32 cooperative subsets, the three variants that do not depend on $K$, and the five fixed reservations.
+This gives 400 runs per load and 1,200 over the three loads; the shared warning adds 3 variants $\times$ 10 scenarios $\times$ 3 loads $=90$ runs, for 1,290 runs in total.
+}
+
+\DIFadd{Because the base scenarios act as replications, every variant is }\DIFaddend compared with the reference \DIFdelbegin \DIFdel{(disaster-aware First-Fit without reservation) }\DIFdelend for the same scenario and the same $K$, so that differences reflect the variant only.
+We report means and standard deviations over the 10 base scenarios, and differences in percentage points (pp).
+Confidence intervals are 95\% paired $t$ intervals over the 10 scenarios.
+The subsets of a scenario share members and links, so statistics pooled over subsets are not independent observations: the effective sample size remains 10 scenarios.
+An earlier version of the mechanism also reordered candidate paths with cooperative link weights; it gave no aggregate gain and is not reported.
+\DIFaddbegin \DIFadd{Table~\ref{tab:params} summarizes the simulation parameters.
+}\DIFaddend 
+
+\DIFaddbegin \begin{table}[H]
+\centering
+\small
+\caption{\DIFaddFL{Simulation parameters. On the failure and lead-time rows, ranges in parentheses are the values realized across the 10 base scenarios.}}
+\label{tab:params}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Parameter & Value \\
+\midrule
+Topology & USNET, 24 nodes, 43 links, 250--2600~km (median 1000~km) \\
+Slots per link, slot capacity & $F=200$, $C=12.5$~Gb/s at modulation factor 1 \\
+Candidate paths & $k=3$ before $\tau_i$, $k=10$ from $\tau_i$ on (all variants) \\
+Providers, base scenarios & $I=5$, 10 \\
+Background arrivals & Poisson, about 156 requests/s over 1200~s \\
+Offered background load & about 156~Erlangs (also 78 and 117) \\
+Bit rate & uniform on $\{100,150,\dots,400\}$~Gb/s \\
+Holding time & normal, mean $h=1$~s, s.d.\ 0.1~s \\
+Failure events & node 9 and a random subset of its links; \\
+ & normal, mean 600~s, s.d.\ 30~s; $t_d$ is the earliest event (531--589~s) \\
+Lead time $t_d-\tau_i$ & normal, mean 300~s, s.d.\ 45~s (206--372~s) \\
+Migration volume & $D_i\approx 4.4\times 10^5$~Gb per provider \\
+Migration requests & about 15--17 per second per provider (base scenario 0) \\
+Runs & 40 per scenario and load, plus 90 with a shared warning; 1,290 in total \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\DIFaddend %======================================================================
+\section{Results}
+\label{sec:results}
+%======================================================================
+
+After establishing the reference, the results answer six questions: how much the group gains compared with acting alone, whether a provider gains by joining, which reservation rule performs better, who bears the cost, whether these results depend on the background load, and what a shared warning adds.
+Unless stated otherwise, numbers are means over the 10 base scenarios, with the standard deviation after $\pm$.
+Table~\ref{tab:main} summarizes the results with all providers cooperating.
+
+\begin{table}[!t]
+\centering
+\small
+\caption{Results with all providers in $K$ ($K=\mathcal{I}$), for the cooperative variants and for the variants that do not depend on $K$. The reference is disaster-aware First-Fit without reservation. $\eta$, $\Delta\eta$ and $\Delta B_\mathrm{n}$: mean $\pm$ standard deviation over the 10 base scenarios; other columns: mean. $\Delta\eta$ and $\Delta B_\mathrm{n}$ are paired differences with the reference, in percentage points. The \DIFaddbeginFL \DIFaddFL{cooperative }\DIFaddendFL demand-driven variant, used in the subset experiments, is in bold.}
+\label{tab:main}
+\setlength{\tabcolsep}{4.5pt}
+\DIFdelbeginFL %DIFDELCMD < \begin{tabular}{@{}lccccccc@{}}
+%DIFDELCMD < \toprule
+%DIFDELCMD < Variant & $\eta$ & $B_\mathrm{n}$ & $B_\mathrm{m}$ & $B$ & $U$ & $\Delta\eta$ (pp) & $\Delta B_\mathrm{n}$ (pp) \\
+%DIFDELCMD < \midrule
+%DIFDELCMD < First-Fit & $0.594\pm0.096$ & $0.336$ & $0.676$ & $0.455$ & $0.437$ & $-7.7\pm3.1$ & $-3.2\pm0.7$ \\
+%DIFDELCMD < Reference & $0.672\pm0.081$ & $0.368$ & $0.638$ & $0.463$ & $0.442$ & --- & --- \\
+%DIFDELCMD < \midrule
+%DIFDELCMD < Demand-driven, individual & $0.685\pm0.087$ & $0.373$ & $0.633$ & $0.464$ & $0.442$ & $+1.3\pm1.8$ & $+0.5\pm0.9$ \\
+%DIFDELCMD < \textbf{Demand-driven, cooperative} & $0.760\pm0.101$ & $0.401$ & $0.604$ & $0.473$ & $0.448$ & $+8.8\pm4.8$ & $+3.3\pm2.4$ \\
+%DIFDELCMD < \midrule
+%DIFDELCMD < Fixed $\rho=25\%$, cooperative & $0.697\pm0.084$ & $0.376$ & $0.628$ & $0.464$ & $0.443$ & $+2.6\pm1.4$ & $+0.8\pm0.6$ \\
+%DIFDELCMD < Fixed $\rho=55\%$, cooperative & $0.730\pm0.094$ & $0.389$ & $0.614$ & $0.468$ & $0.446$ & $+5.8\pm3.1$ & $+2.1\pm1.4$ \\
+%DIFDELCMD < Fixed $\rho=85\%$, cooperative & $0.758\pm0.103$ & $0.410$ & $0.596$ & $0.476$ & $0.451$ & $+8.6\pm4.7$ & $+4.2\pm3.0$ \\
+%DIFDELCMD < \bottomrule
+%DIFDELCMD < \end{tabular}
+%DIFDELCMD < %%%
+\DIFdelendFL \DIFaddbeginFL \begin{tabular}{@{}lccccccc@{}}
+\toprule
+Variant & $\eta$ & $B_\mathrm{n}$ & $B_\mathrm{m}$ & $B$ & $U$ & $\Delta\eta$ (pp) & $\Delta B_\mathrm{n}$ (pp) \\
+\midrule
+First-Fit & $0.594\pm0.096$ & $0.336$ & $0.676$ & $0.455$ & $0.437$ & $-7.7\pm3.1$ & $-3.2\pm0.7$ \\
+Reference & $0.672\pm0.081$ & $0.368$ & $0.638$ & $0.463$ & $0.442$ & --- & --- \\
+\midrule
+Demand-driven, individual & $0.685\pm0.087$ & $0.373$ & $0.633$ & $0.464$ & $0.442$ & $+1.3\pm1.8$ & $+0.5\pm0.9$ \\
+\textbf{Demand-driven, cooperative} & $0.760\pm0.101$ & $0.401$ & $0.604$ & $0.473$ & $0.448$ & $+8.8\pm4.8$ & $+3.3\pm2.4$ \\
+\midrule
+Fixed $\rho=25\%$, cooperative & $0.697\pm0.084$ & $0.376$ & $0.628$ & $0.464$ & $0.443$ & $+2.6\pm1.4$ & $+0.8\pm0.6$ \\
+Fixed $\rho=55\%$, cooperative & $0.730\pm0.094$ & $0.389$ & $0.614$ & $0.468$ & $0.446$ & $+5.8\pm3.1$ & $+2.1\pm1.4$ \\
+Fixed $\rho=70\%$, cooperative & $0.745\pm0.100$ & $0.398$ & $0.605$ & $0.471$ & $0.448$ & $+7.3\pm4.2$ & $+3.0\pm2.1$ \\
+Fixed $\rho=85\%$, cooperative & $0.758\pm0.103$ & $0.410$ & $0.596$ & $0.476$ & $0.451$ & $+8.6\pm4.7$ & $+4.2\pm3.0$ \\
+Fixed $\rho=95\%$, cooperative & $0.771\pm0.110$ & $0.424$ & $0.588$ & $0.482$ & $0.454$ & $+10.0\pm5.5$ & $+5.6\pm3.9$ \\
+\bottomrule
+\end{tabular}
+\DIFaddendFL \end{table}
+
+\DIFdelbegin \subsection{\DIFdel{Disaster-aware routing}}
+%DIFAUXCMD
+\addtocounter{subsection}{-1}%DIFAUXCMD
+%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \DIFadd{We first establish the reference. }\DIFaddend Disaster-aware routing alone \DIFdelbegin \DIFdel{, the reference, }\DIFdelend migrates $\eta=0.672$ of the data on average, against $0.594$ for plain First-Fit over the same 10 shortest paths, without avoiding $V_d$.
+The gain is $+7.7\pm3.1$~pp (95\% confidence interval $5.5$ to $9.9$~pp) and is positive in all 10 scenarios; at 117 and 78~Erlangs it is $+6.8$ and $+4.6$~pp, also positive in all 10 scenarios.
+The background blocking of the reference is 3.2~pp higher than that of First-Fit, and its overall blocking $B$ is 0.7~pp higher.
+Because each provider can adopt it alone, disaster-aware routing is the reference; the rest of this section asks what \DIFdelbegin \DIFdel{protection }\DIFdelend \DIFaddbegin \DIFadd{reservation }\DIFaddend and cooperation add to it.
+
+\DIFdelbegin \subsection{\DIFdel{The gain from protection grows with the group}}
+%DIFAUXCMD
+\addtocounter{subsection}{-1}%DIFAUXCMD
+\DIFdelend \DIFaddbegin \phantomsection\DIFaddend \label{sec:gain}
+\DIFdelbegin %DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdelend \begin{figure}[!t]
+\centering
+\DIFdelbeginFL %DIFDELCMD < \includegraphics[width=\textwidth]{figures/gain_vs_k.pdf}
+%DIFDELCMD < %%%
+\DIFdelendFL \DIFaddbeginFL \includegraphics[width=\textwidth]{gain_vs_k.pdf}
+\DIFaddendFL \caption{(a) Gain in the migrated fraction of the whole network, $\eta(\mathcal{I})$, over the reference (disaster-aware First-Fit without reservation), as a function of the number of members, averaged over all subsets of each size; the bands show the \DIFdelbeginFL \DIFdelFL{standard deviation }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{95\% paired $t$ confidence interval }\DIFaddendFL over the 10 base scenarios. Individual \DIFdelbeginFL \DIFdelFL{protection }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{reservation }\DIFaddendFL does not depend on $K$. (b) Network gain of cooperative \DIFdelbeginFL \DIFdelFL{protection }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{reservation }\DIFaddendFL against the number of \DIFdelbeginFL \DIFdelFL{protected }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{reserved }\DIFaddendFL links, for every non-empty subset and scenario; marker shape and color give $|K|$, and the link counts are jittered horizontally for legibility.}
+\label{fig:gain}
+\end{figure}
+\DIFdelbegin %DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \DIFadd{Cooperation adds to the reference mainly when the group is large.
+}\DIFaddend Figure~\ref{fig:gain}(a) shows the gain in migrated fraction over the reference, as a function of the number of members, averaged over all subsets of each size.
+For the whole network, $\eta(\mathcal{I})$, the gain of cooperative \DIFdelbegin \DIFdel{protection }\DIFdelend \DIFaddbegin \DIFadd{reservation }\DIFaddend grows faster than the group: $+0.3$, $+0.7$, $+1.7$, $+3.6$ and $+8.8$~pp for $|K|=1$ to $5$.
+This network mean includes the outsiders, who \DIFdelbegin \DIFdel{gain }\DIFdelend \DIFaddbegin \DIFadd{reserve }\DIFaddend nothing; for the members alone, $\eta(K)$ rises by $+1.5$, $+2.0$, $+2.9$, $+4.6$ and $+8.8$~pp.
+With all providers cooperating, the gain is $8.8$~pp (95\% confidence interval $5.3$ to $12.3$~pp) and is positive in all 10 scenarios, between $+2.7$ and $+19.4$~pp.
+Individual \DIFdelbegin \DIFdel{protection}\DIFdelend \DIFaddbegin \DIFadd{reservation}\DIFaddend , which needs no cooperation, gains only $+1.3$~pp (95\% confidence interval \DIFdelbegin \DIFdel{$0.03$ to $2.66$~pp}\DIFdelend \DIFaddbegin \DIFadd{$0.0$ to $2.7$~pp, barely excluding zero}\DIFaddend ), and its gain is positive in 7 of 10 scenarios, zero in 2 and negative in 1.
+
+Figure~\ref{fig:gain}(b) relates the gain to the number of \DIFdelbegin \DIFdel{protected }\DIFdelend \DIFaddbegin \DIFadd{reserved }\DIFaddend links, which we count as the largest number of links \DIFdelbegin \DIFdel{protected }\DIFdelend \DIFaddbegin \DIFadd{reserved }\DIFaddend at the same time during a run.
+The gain is associated with that number: the correlation is $0.81$ over all non-empty subsets and scenarios (95\% interval $0.66$ to $0.91$ from a bootstrap over scenarios), and between $0.57$ and $0.78$ within each group size.
+The number of \DIFdelbegin \DIFdel{protected }\DIFdelend \DIFaddbegin \DIFadd{reserved }\DIFaddend links grows quickly with the group: on average $0.4$, $1.1$, $2.1$, $4.1$ and $8.5$ for $|K|=1$ to $5$, against $2.2$ for individual \DIFdelbegin \DIFdel{protection}\DIFdelend \DIFaddbegin \DIFadd{reservation}\DIFaddend , which can only use links with $\sigma(e)=1$.
+Exit links in particular \DIFdelbegin \DIFdel{are almost never protectable }\DIFdelend \DIFaddbegin \DIFadd{can almost never be reserved }\DIFaddend by small groups: of those on the members' main paths, 100\%, 100\%, 97\% and 77\% are also used by an outsider for $|K|=1$ to $4$.
+With all providers cooperating, 2.7 of the 8.5 \DIFdelbegin \DIFdel{protected }\DIFdelend \DIFaddbegin \DIFadd{reserved }\DIFaddend links are exit links on average, and the number of other (non-exit) \DIFdelbegin \DIFdel{protected }\DIFdelend \DIFaddbegin \DIFadd{reserved }\DIFaddend links also rises, from 3.5 at $|K|=4$ to 5.8 at $|K|=5$.
+On the exit links, however, migration holds 90--93\% of the occupied slots in the two scenarios we inspected with $K=\mathcal{I}$, so a reservation there has little background traffic to restrict.
+We did not split the gain by link position, so how much of the rise at $|K|=5$ comes from the exit links remains open.
+
+The direct comparison with acting alone is individual \DIFdelbegin \DIFdel{protection}\DIFdelend \DIFaddbegin \DIFadd{reservation}\DIFaddend , in which every provider \DIFdelbegin \DIFdel{protects }\DIFdelend \DIFaddbegin \DIFadd{reserves on }\DIFaddend the links it uses alone.
+With all providers cooperating, cooperative \DIFdelbegin \DIFdel{protection }\DIFdelend \DIFaddbegin \DIFadd{reservation }\DIFaddend exceeds it in all 10 scenarios, by $7.5\pm3.8$~pp on average (95\% confidence interval $4.7$ to $10.2$~pp).
+\DIFaddbegin \DIFadd{Per pp of background blocking, however, cooperation buys no more migration: at the background blocking of individual reservation, the cooperative fixed-reservation curve of the same scenario lies $0.2$~pp above it on average (95\% confidence interval $-0.3$ to $0.6$~pp; Figure~\ref{fig:tradeoff}(a)), and both gain $2.6$ to $2.7$~pp of migrated fraction per pp of background blocking (cooperative and individual, from unrounded means). The advantage of cooperation is the larger set of reserved links, which lets the group move much further along the same trade-off.
+}\DIFaddend Over all non-empty subsets and scenarios, the advantage of cooperation over individual \DIFdelbegin \DIFdel{protection }\DIFdelend \DIFaddbegin \DIFadd{reservation }\DIFaddend correlates with the difference in \DIFdelbegin \DIFdel{protected }\DIFdelend \DIFaddbegin \DIFadd{reserved }\DIFaddend links ($0.76$; 95\% bootstrap interval $0.58$ to $0.90$).
+These correlations also reflect differences between scenarios, and a bootstrap over only 10 scenarios may understate their uncertainty.
+
+With smaller groups, the comparison differs for members and for outsiders.
+For members, the \DIFdelbegin \DIFdel{protected }\DIFdelend \DIFaddbegin \DIFadd{reserved }\DIFaddend links are a superset of those they could \DIFdelbegin \DIFdel{protect }\DIFdelend \DIFaddbegin \DIFadd{reserve }\DIFaddend alone.
+On average, their migrated fraction exceeds the one under individual \DIFdelbegin \DIFdel{protection }\DIFdelend \DIFaddbegin \DIFadd{reservation }\DIFaddend at every group size ($+0.2$, $+0.7$, $+1.6$, $+3.3$ and $+7.5$~pp for $|K|=1$ to $5$).
+Individual combinations can reverse this ordering. The members' mean migrated fraction is lower in 20\% of the 310 combinations of scenario and non-empty subset, by at most $3.4$~pp, with shares between 0\% and 55\% across scenarios; we did not isolate the cause.
+Outsiders \DIFdelbegin \DIFdel{apply no protection}\DIFdelend \DIFaddbegin \DIFadd{reserve nothing}\DIFaddend , and their migrated fraction is $1.4$ to $1.6$~pp lower than under individual \DIFdelbegin \DIFdel{protection }\DIFdelend \DIFaddbegin \DIFadd{reservation }\DIFaddend for $|K|=1$ to $4$.
+Over the whole network, weighted by the number of providers in each group, these two effects give $-1.1$, $-0.6$, $+0.3$ and $+2.3$~pp for $|K|=1$ to $4$.
+The outsiders' lower migrated fraction outweighs the members' gain for $|K|\le 2$; from $|K|=3$ the network gains on average, and the crossover lies between one and five providers depending on the scenario.
+
+\DIFdelbegin \subsection{\DIFdel{Should a provider join?}}
+%DIFAUXCMD
+\addtocounter{subsection}{-1}%DIFAUXCMD
+%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdelend The comparison above sets a group against a network in which every provider \DIFdelbegin \DIFdel{protects individually}\DIFdelend \DIFaddbegin \DIFadd{reserves individually, which is not the choice a single provider faces}\DIFaddend .
+A provider deciding whether to join compares instead its own results in a group $K\cup\{i\}$ with its results when the group $K$ forms without it.
+Table~\ref{tab:join} gives this comparison for every provider, subset and scenario.
+
+\begin{table}[!tb]
+\centering
+\small
+\caption{Effect of joining for the joining provider: its migrated fraction $\eta_i$ and background blocking $B_{\mathrm{n},i}$ in $K\cup\{i\}$ minus the same quantities in $K$, by the size of the resulting group, over all providers, subsets and the 10 base scenarios (a group of size 1 is compared with the reference).}
+\label{tab:join}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Group size after joining & 1 & 2 & 3 & 4 & 5 \\
+\midrule
+Mean $\Delta\eta_i$ (pp) & $+1.5$ & $+2.1$ & $+3.0$ & $+4.8$ & $+9.1$ \\
+Mean $\Delta B_{\mathrm{n},i}$ (pp) & $+0.5$ & $+0.7$ & $+1.1$ & $+1.8$ & $+3.4$ \\
+Cases in which $\eta_i$ rises & 18.0\% & 23.5\% & 33.7\% & 55.0\% & 82.0\% \\
+Cases in which $\eta_i$ falls & 0.0\% & 3.5\% & 6.3\% & 10.5\% & 2.0\% \\
+Worst $\Delta\eta_i$ (pp) & $0.0$ & $-1.5$ & $-2.6$ & $-3.9$ & $-1.1$ \\
+Cases & 50 & 200 & 300 & 200 & 50 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Joining raises the provider's own migrated fraction on average at every group size, and the gain grows with the group.
+Over the 800 cases, which share scenarios and are not independent, joining raises the provider's migrated fraction in 38.5\%, leaves it unchanged in 55.5\% and lowers it in 6.0\%, by at most $3.9$~pp; for small groups, joining usually changes nothing. Of the 444 unchanged cases, 128 are cases in which the provider completes its migration both with and without joining.
+The cost is higher blocking of the provider's own background traffic, about 1~pp per 3~pp of migration.
+Outsiders do not gain from the members' restraint on average (\DIFdelbegin \DIFdel{Section~6}\DIFdelend \DIFaddbegin \DIFadd{see the cost of the reservation below}\DIFaddend ), so staying outside to benefit from it is not profitable \DIFaddbegin \DIFadd{on average}\DIFaddend .
+
+\DIFdelbegin \subsection{\DIFdel{Comparing reservation rules}}
+%DIFAUXCMD
+\addtocounter{subsection}{-1}%DIFAUXCMD
+%DIFDELCMD < \label{sec:rules}
+%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdelend The group determines \DIFdelbegin \DIFdel{which links can be protected}\DIFdelend \DIFaddbegin \DIFadd{on which links it can reserve}\DIFaddend ; the next question is how much to reserve on them.
+Both rules \DIFdelbegin \DIFdel{protect }\DIFdelend \DIFaddbegin \DIFadd{reserve on }\DIFaddend the same links, the exclusive links of the members' main paths (8.5 on average with all providers cooperating), so they differ only in how much they reserve and when.
+\DIFdelbegin \DIFdel{Figure~\ref{fig:tradeoff} places each rule by its gain in migrated fraction and its cost in background blocking, }\DIFdelend \DIFaddbegin \DIFadd{Table~\ref{tab:main} gives the mean gain and cost of each rule }\DIFaddend with all providers cooperating\DIFaddbegin \DIFadd{, and Figure~\ref{fig:tradeoff} compares the rules within each scenario}\DIFaddend .
+
+\begin{figure}[!tb]
+\centering
+\DIFdelbeginFL %DIFDELCMD < \includegraphics[width=0.62\textwidth]{figures/tradeoff.pdf}
+%DIFDELCMD < %%%
+\DIFdelendFL \DIFaddbeginFL \includegraphics[width=\textwidth]{tradeoff.pdf}
+\DIFaddendFL \caption{\DIFdelbeginFL \DIFdelFL{Gain }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{Reservation rules at equal background blocking, with all providers cooperating. (a) Migrated fraction above the fixed-reservation curve of the same scenario at the same background blocking: each faint marker is one base scenario, and the solid marker and bar give the mean and the 95\% $t$ confidence interval over the 10 scenarios. Individual reservation is compared with the cooperative fixed-reservation curve. (b) Each base scenario, which has its own overlays, discovery times and traffic: gain }\DIFaddendFL in migrated fraction against the increase in background blocking, \DIFdelbeginFL \DIFdelFL{with all providers cooperating: }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{as }\DIFaddendFL paired differences with the reference (\DIFdelbeginFL \DIFdelFL{disaster-aware First-Fit without reservation, }\DIFdelendFL at the origin)\DIFdelbeginFL \DIFdelFL{, mean and standard deviation over the 10 base scenarios}\DIFdelendFL . The fixed reservation is shown for $\rho=25$, $55$\DIFaddbeginFL \DIFaddFL{, $70$, $85$ }\DIFaddendFL and \DIFdelbeginFL \DIFdelFL{$85\%$ }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{$95\%$ }\DIFaddendFL of the slots of each \DIFdelbeginFL \DIFdelFL{protected }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{reserved }\DIFaddendFL link\DIFaddbeginFL \DIFaddFL{, joined in order of background blocking}\DIFaddendFL ; \DIFdelbeginFL \DIFdelFL{individual protection is shown for comparison}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{axis ranges differ between panels}\DIFaddendFL .}
+\label{fig:tradeoff}
+\end{figure}
+The fixed reservation traces a concave trade-off \DIFaddbegin \DIFadd{on average}\DIFaddend : the marginal migration per pp of background blocking falls from $3.2$ to $2.5$\DIFdelbegin \DIFdel{and $1.3$ }\DIFdelend \DIFaddbegin \DIFadd{, $1.6$, $1.1$ and $1.0$ }\DIFaddend from the reference to $\rho=25\%$, $55\%$\DIFdelbegin \DIFdel{and }\DIFdelend \DIFaddbegin \DIFadd{, $70\%$, }\DIFaddend $85\%$ \DIFaddbegin \DIFadd{and $95\%$ (Table~\ref{tab:main})}\DIFaddend .
+The demand-driven reservation gains $8.8$~pp for $3.3$~pp of background blocking, a ratio of $2.6$ \DIFaddbegin \DIFadd{(from unrounded means)}\DIFaddend ; its background cost lies between those of \DIFdelbegin \DIFdel{$\rho=55\%$ }\DIFdelend \DIFaddbegin \DIFadd{$\rho=70\%$ }\DIFaddend and $85\%$, and on average it migrates slightly more than $\rho=85\%$ at a lower cost.
+\DIFaddbegin \DIFadd{These means hide a large spread, because the gain varies strongly between scenarios (from $+2.7$ to $+19.4$~pp for the cooperative demand-driven rule), and the standard deviations in Table~\ref{tab:main} overlap.
+The rules are therefore compared within each scenario, which removes this variation (Figure~\ref{fig:tradeoff}(b)).
+}\DIFaddend In each scenario, the fixed curve is interpolated linearly between the reference and the \DIFdelbegin \DIFdel{three }\DIFdelend \DIFaddbegin \DIFadd{five }\DIFaddend values of $\rho$\DIFdelbegin \DIFdel{and, in the 2 scenarios where the }\DIFdelend \DIFaddbegin \DIFadd{; the }\DIFaddend demand-driven rule \DIFaddbegin \DIFadd{never }\DIFaddend costs more background blocking than \DIFdelbegin \DIFdel{$\rho=85\%$, its last segment is extended}\DIFdelend \DIFaddbegin \DIFadd{$\rho=95\%$, so no extrapolation is needed}\DIFaddend .
+At the same background blocking, the demand-driven reservation migrates \DIFdelbegin \DIFdel{$1.1\pm1.0$}\DIFdelend \DIFaddbegin \DIFadd{$0.9\pm0.8$}\DIFaddend ~pp more than the fixed one (95\% confidence interval $0.4$ to \DIFdelbegin \DIFdel{$1.8$~pp), and it lies above the fixed curve }\DIFdelend \DIFaddbegin \DIFadd{$1.5$~pp; Figure~\ref{fig:tradeoff}(a)); the gap exceeds $0.3$~pp }\DIFaddend in 8 of the 10 scenarios\DIFdelbegin \DIFdel{.
+Since the curve is concave in all 10 scenarios, it probably lies above the interpolation between }\DIFdelend \DIFaddbegin \DIFadd{, and in scenario 5 it is $-0.3$~pp.
+Each point of a single scenario is one run, so its fixed curve has small kinks and is not strictly concave; neighboring values of $\rho$ can even swap order, as in scenario 3, where $\rho=70\%$ blocks $0.09$~pp less background traffic than $\rho=55\%$ and migrates $0.3$~pp less.
+The curve is therefore joined and interpolated in order of background blocking. Linear interpolation lies below a concave curve, which would favor the demand-driven rule; against the upper concave hull of the }\DIFaddend measured points, \DIFdelbegin \DIFdel{so in the 8 scenarios that need no extension }\DIFdelend the \DIFaddbegin \DIFadd{best fixed curve they support, the }\DIFaddend gap is \DIFdelbegin \DIFdel{likely an overestimate; in the 2 extended ones it is likely an underestimate}\DIFdelend \DIFaddbegin \DIFadd{almost the same, $0.9$~pp (95\% confidence interval $0.4$ to $1.5$~pp)}\DIFaddend .
+
+Sizing the reservation to the pending migration therefore helps \DIFdelbegin \DIFdel{at most a little ; at equal background cost}\DIFdelend \DIFaddbegin \DIFadd{only a little at equal cost. On given links}\DIFaddend , the gain is set mainly by \DIFdelbegin \DIFdel{which links are protected}\DIFdelend \DIFaddbegin \DIFadd{how much background blocking the group accepts, which a fixed fraction $\rho$ controls directly, while the links on which the group can reserve bound how far it can go}\DIFaddend .
+The demand-driven reservation is large on average, \DIFdelbegin \DIFdel{between the $\rho=55\%$ and $85\%$ levels}\DIFdelend \DIFaddbegin \DIFadd{close to the $\rho=70\%$ level}\DIFaddend : the candidate paths of background requests that crossed a \DIFdelbegin \DIFdel{protected }\DIFdelend \DIFaddbegin \DIFadd{reserved }\DIFaddend link saw 142 reserved slots on average, \DIFaddbegin \DIFadd{weighted by request, }\DIFaddend 71\% of $F$.
+Unlike the fixed one, it shrinks as members progress and disappears once they finish.
+Network-wide spectrum usage does not fall under either rule ($+0.6$~pp for the demand-driven rule and $+0.1$ to \DIFdelbegin \DIFdel{$+0.9$}\DIFdelend \DIFaddbegin \DIFadd{$+1.3$}\DIFaddend ~pp for the fixed one).
+\DIFdelbegin \DIFdel{The largest }\DIFdelend \DIFaddbegin \DIFadd{A large }\DIFaddend fixed reservation gives \DIFdelbegin \DIFdel{almost the same result as the demand-driven one}\DIFdelend \DIFaddbegin \DIFadd{a similar or larger gain at a higher cost}\DIFaddend : with $\rho=85\%$, it gains $8.6$~pp for $4.2$~pp of background blocking, and 14 of the 50 providers complete their migration, against 13 with the demand-driven reservation and 8 with the reference\DIFaddbegin \DIFadd{; with $\rho=95\%$, it gains $10.0$~pp for $5.6$~pp, and 15 providers complete their migration.
+Larger fixed reservations buy more migration only by moving further along the same trade-off}\DIFaddend .
+
+\DIFdelbegin \subsection{\DIFdel{Cost of the protection}}
+%DIFAUXCMD
+\addtocounter{subsection}{-1}%DIFAUXCMD
+%DIFDELCMD < \label{sec:cost}
+%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \DIFadd{These gains come at a cost in background traffic.
+}\DIFaddend With all providers cooperating, \DIFdelbegin \DIFdel{protection }\DIFdelend \DIFaddbegin \DIFadd{the reservation }\DIFaddend lowers migration blocking and raises background blocking, and the overall blocking $B$ rises by $1.0$~pp.
+Figure~\ref{fig:costs} shows who bears this cost.
+
+\begin{figure}[!tb]
+\centering
+\DIFdelbeginFL %DIFDELCMD < \includegraphics[width=\textwidth]{figures/costs_vs_k.pdf}
+%DIFDELCMD < %%%
+\DIFdelendFL \DIFaddbeginFL \includegraphics[width=\textwidth]{costs_vs_k.pdf}
+\DIFaddendFL \caption{Cost of the \DIFdelbeginFL \DIFdelFL{protection }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{reservation }\DIFaddendFL as a function of the number of members, as changes relative to the reference (disaster-aware First-Fit without reservation). (a) Background blocking of the members \DIFdelbeginFL \DIFdelFL{, }\DIFdelendFL under cooperative \DIFaddbeginFL \DIFaddFL{reservation, }\DIFaddendFL and \DIFaddbeginFL \DIFaddFL{of all providers under }\DIFaddendFL individual \DIFdelbeginFL \DIFdelFL{protection}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{reservation}\DIFaddendFL . (b) Migrated fraction and background blocking of the outsiders under cooperative \DIFdelbeginFL \DIFdelFL{protection}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{reservation}\DIFaddendFL . Bands show the \DIFdelbeginFL \DIFdelFL{standard deviation }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{95\% paired $t$ confidence interval }\DIFaddendFL over the 10 base scenarios.}
+\label{fig:costs}
+\end{figure}
+The background blocking of the members grows with the group ($+0.5$, $+0.7$, $+1.1$, $+1.8$ and $+3.3$~pp for $|K|=1$ to $5$), which is consistent with the reservation restricting only their own traffic; under individual \DIFdelbegin \DIFdel{protection}\DIFdelend \DIFaddbegin \DIFadd{reservation}\DIFaddend , it rises by $0.5$~pp on average for every provider.
+\DIFaddbegin \DIFadd{The steep rise from four to five members in Figure~\ref{fig:costs}(a) coincides with the number of reserved links, which roughly doubles when the last provider joins (from 4.1 to 8.5 on average), since the links shared by all five providers become reservable only then.
+The band also widens at $|K|=5$ because that number differs widely between scenarios, from 5 to 15 links.
+Across scenarios, the members' increase in background blocking with all five cooperating correlates with the number of reserved links ($0.84$ over the 10 scenarios), and the scenario with 15 reserved links reaches $+9.1$~pp.
+}\DIFaddend Compared with the reference, the background blocking of the outsiders changes by at most $0.1$~pp on average over subsets, and by between $-0.8$ and $+1.1$~pp for single subsets.
+Their migrated fraction falls by $0.04$ to $0.29$~pp on average over the subsets of each size ($|K|=1$ to $4$), by up to $2.7$~pp averaged over the subsets of one scenario, and by up to $6.4$~pp for a single subset; it rises in 27\% of the combinations of scenario and subset, by up to $3.5$~pp.
+We attribute this loss to the additional migration of the members, which occupies spectrum on shared links that the \DIFdelbegin \DIFdel{protection }\DIFdelend \DIFaddbegin \DIFadd{reservation }\DIFaddend does not touch, although we did not isolate this effect.
+
+\DIFdelbegin \subsection{\DIFdel{Effect of the background load}}
+%DIFAUXCMD
+\addtocounter{subsection}{-1}%DIFAUXCMD
+%DIFDELCMD < \label{sec:load}
+%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdelend Because the network is heavily loaded, we ask whether the results depend on the background part of that load.
+Table~\ref{tab:load} compares the main results at 78, 117 and 156~Erlangs of background load.
+With less background traffic, the reference migrates more and the cooperative gain is smaller.
+With all providers cooperating, the gain of the cooperative demand-driven reservation over the reference falls from $8.8$~pp at 156~Erlangs to $6.5$~pp at 117 and $3.9$~pp at 78, and its gain over individual \DIFdelbegin \DIFdel{protection }\DIFdelend \DIFaddbegin \DIFadd{reservation }\DIFaddend from $7.5$ to $5.6$ and $3.5$~pp.
+Its cost in background blocking stays at about $3$~pp, so the migration gained per pp of background blocking falls from $2.6$ to $2.1$ and $1.3$.
+The smaller gain does not follow from the smaller headroom alone: as a share of what the reference leaves unmigrated, it falls from 27\% to 23\% and 18\%.
+We did not separate the possible causes, such as the reservation having less background traffic to displace, or a larger share of the migration blocking coming from competition among migrations.
+
+\begin{table}[!htb]
+\centering
+\small
+\caption{Results with all providers in $K$ ($K=\mathcal{I}$) at the three background loads, over the 10 base scenarios. Reference rows: mean. Other rows: mean paired difference in percentage points $\pm$ the half-width of the 95\% paired $t$ confidence interval (not the standard deviation, unlike Table~\ref{tab:main}). $\Delta$: difference with the reference. Cooperative and individual: the demand-driven reservation with cooperative and with individual \DIFdelbeginFL \DIFdelFL{protection }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{reservation scope }\DIFaddendFL (Table~\ref{tab:variants}). Gap: migrated fraction above the fixed-reservation curve at the same background blocking, interpolated piecewise-linearly \DIFaddbeginFL \DIFaddFL{between the reference }\DIFaddendFL and \DIFdelbeginFL \DIFdelFL{extended beyond $\rho=85\%$ where needed (Section~6)}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{the five values of $\rho$, in order of background blocking}\DIFaddendFL .}
+\label{tab:load}
+\setlength{\tabcolsep}{4pt}
+\DIFdelbeginFL %DIFDELCMD < \begin{tabular}{@{}lccc@{}}
+%DIFDELCMD < \toprule
+%DIFDELCMD <  & \multicolumn{3}{c}{Background load (Erlangs)} \\
+%DIFDELCMD < \cmidrule(l){2-4}
+%DIFDELCMD <  & 78 & 117 & 156 \\
+%DIFDELCMD < \midrule
+%DIFDELCMD < Reference $\eta$ & $0.786$ & $0.723$ & $0.672$ \\
+%DIFDELCMD < Reference $B_\mathrm{n}$ & $0.278$ & $0.330$ & $0.368$ \\
+%DIFDELCMD < \midrule
+%DIFDELCMD < Cooperative $\Delta\eta$ & $+3.9\pm1.8$ & $+6.5\pm2.7$ & $+8.8\pm3.5$ \\
+%DIFDELCMD < Individual $\Delta\eta$ & $+0.38\pm0.53$ & $+0.93\pm0.97$ & $+1.34\pm1.31$ \\
+%DIFDELCMD < Cooperative minus individual, $\eta$ & $+3.5\pm1.4$ & $+5.6\pm2.1$ & $+7.5\pm2.7$ \\
+%DIFDELCMD < Cooperative $\Delta B_\mathrm{n}$ & $+3.0\pm1.8$ & $+3.1\pm1.7$ & $+3.3\pm1.7$ \\
+%DIFDELCMD < Gap to the fixed curve & $+0.8\pm0.3$ & $+1.0\pm0.6$ & $+1.1\pm0.7$ \\
+%DIFDELCMD < \bottomrule
+%DIFDELCMD < \end{tabular}
+%DIFDELCMD < %%%
+\DIFdelendFL \DIFaddbeginFL \begin{tabular}{@{}lccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Background load (Erlangs)} \\
+\cmidrule(l){2-4}
+ & 78 & 117 & 156 \\
+\midrule
+Reference $\eta$ & $0.786$ & $0.723$ & $0.672$ \\
+Reference $B_\mathrm{n}$ & $0.278$ & $0.330$ & $0.368$ \\
+\midrule
+Cooperative $\Delta\eta$ & $+3.9\pm1.8$ & $+6.5\pm2.7$ & $+8.8\pm3.5$ \\
+Individual $\Delta\eta$ & $+0.38\pm0.53$ & $+0.93\pm0.97$ & $+1.34\pm1.31$ \\
+Cooperative minus individual, $\eta$ & $+3.5\pm1.4$ & $+5.6\pm2.1$ & $+7.5\pm2.7$ \\
+Cooperative $\Delta B_\mathrm{n}$ & $+3.0\pm1.8$ & $+3.1\pm1.7$ & $+3.3\pm1.7$ \\
+Gap to the fixed curve & $+0.7\pm0.3$ & $+0.9\pm0.6$ & $+0.9\pm0.5$ \\
+\bottomrule
+\end{tabular}
+\DIFaddendFL \end{table}
+
+\begin{figure}[!tb]
+\centering
+\DIFdelbeginFL %DIFDELCMD < \includegraphics[width=0.62\textwidth]{figures/load.pdf}
+%DIFDELCMD < %%%
+\DIFdelendFL \DIFaddbeginFL \includegraphics[width=0.62\textwidth]{load.pdf}
+\DIFaddendFL \caption{Gain in the migrated fraction of the whole network, $\eta(\mathcal{I})$, over the reference (disaster-aware First-Fit without reservation) at each background load, as a function of the number of members and averaged over all subsets of each size, for cooperative (solid) and individual (dashed) \DIFdelbeginFL \DIFdelFL{protection}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{reservation}\DIFaddendFL ; colors give the background load\DIFdelbeginFL \DIFdelFL{; }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{. Lines: }\DIFaddendFL mean over the 10 base scenarios\DIFaddbeginFL \DIFaddFL{; shaded bands: 95\% paired $t$ confidence interval of the cooperative gain}\DIFaddendFL . \DIFaddbeginFL \DIFaddFL{The intervals of individual reservation at $|K|=5$ are given in Table~\ref{tab:load}.}\DIFaddendFL }
+\label{fig:load}
+\end{figure}
+
+The main results hold at all three loads.
+With all providers cooperating, the cooperative reservation migrates more than both the reference and individual \DIFdelbegin \DIFdel{protection }\DIFdelend \DIFaddbegin \DIFadd{reservation }\DIFaddend in all 10 scenarios, and it lies slightly above the fixed-reservation curve in 10, 8 and \DIFdelbegin \DIFdel{8 }\DIFdelend \DIFaddbegin \DIFadd{9 }\DIFaddend of the 10 scenarios at 78, 117 and 156~Erlangs.
+The mean fixed curve is concave at \DIFdelbegin \DIFdel{every load, as are the curves of 5, 8 and 10 of the 10 scenarios}\DIFdelend \DIFaddbegin \DIFadd{78 and 156~Erlangs and nearly so at 117 (its last two marginal ratios are $0.8$ and $0.9$)}\DIFaddend .
+The cooperative gain remains concentrated near full participation (Figure~\ref{fig:load}), and over the whole network it exceeds individual \DIFdelbegin \DIFdel{protection }\DIFdelend \DIFaddbegin \DIFadd{reservation }\DIFaddend from $|K|=3$ on, as at full load.
+Joining a group still raises a provider's own migrated fraction on average at every group size, but at a higher price. At 78~Erlangs, the mean gain of $+0.3$ to $+4.0$~pp for $|K|=1$ to $5$ costs $+0.3$ to $+3.0$~pp of the provider's own background blocking, close to 1~pp of background blocking per pp of migration, against about 1~pp per 3~pp at full load.
+Individual \DIFdelbegin \DIFdel{protection }\DIFdelend \DIFaddbegin \DIFadd{reservation }\DIFaddend gains little at every load; its confidence interval includes zero at the two lower loads and barely excludes it at full load.
+We did not repeat the analysis of the outsiders at the lower loads.
+
+Halving the background does not make the network lightly loaded.
+At 78~Erlangs, migration makes up about half of the requests in the warning windows, and in the reference the background blocking still lies between 0.22 and 0.32 across scenarios, the overall blocking between 0.37 and 0.48 and the migration blocking between 0.50 and 0.65.
+All three loads therefore lie in a heavily loaded regime, and the results do not extend to a network in which migration meets little competition.
+
+\DIFdelbegin \subsection{\DIFdel{Shared warning}}
+%DIFAUXCMD
+\addtocounter{subsection}{-1}%DIFAUXCMD
+\DIFdelend \DIFaddbegin \phantomsection\DIFaddend \label{sec:warning}
+\DIFdelbegin %DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdelend The simplest information a provider can share is the warning itself.
+Sharing it relaxes the independent discovery of Section~\ref{sec:problem}: with a warning, every provider learns of the threat at the first discovery time.
+If the first provider to discover the threat warns the others, every provider reacts at $\min_i\tau_i$, which brings the discovery of the \DIFdelbegin \DIFdel{others }\DIFdelend \DIFaddbegin \DIFadd{other four providers }\DIFaddend forward by 45~s on average (up to 125~s) and lengthens the mean warning window from 298 to 334~s.
+Table~\ref{tab:warning} compares the warning, the cooperative reservation with all providers in $K$, and their combination with the same reference.
+
+\begin{table}[!htb]
+\centering
+\small
+\caption{Shared warning: gain in migrated fraction over the reference (disaster-aware First-Fit without reservation, each provider reacting at its own discovery time), in percentage points $\pm$ the half-width of the 95\% paired $t$ confidence interval over the 10 base scenarios. With a shared warning, every provider reacts at the first discovery time. \DIFdelbeginFL \DIFdelFL{Cooperation}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{Cooperative reservation}\DIFaddendFL : demand-driven\DIFdelbeginFL \DIFdelFL{reservation }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{, }\DIFaddendFL with $K=\mathcal{I}$.}
+\label{tab:warning}
+\setlength{\tabcolsep}{4pt}
+\DIFdelbeginFL %DIFDELCMD < \begin{tabular}{@{}lccc@{}}
+%DIFDELCMD < \toprule
+%DIFDELCMD <  & \multicolumn{3}{c}{Background load (Erlangs)} \\
+%DIFDELCMD < \cmidrule(l){2-4}
+%DIFDELCMD <  & 78 & 117 & 156 \\
+%DIFDELCMD < \midrule
+%DIFDELCMD < Shared warning, no reservation & $+3.3\pm1.1$ & $+4.4\pm1.6$ & $+4.6\pm1.5$ \\
+%DIFDELCMD < Shared warning, individual protection & $+3.4\pm1.1$ & $+4.7\pm1.8$ & $+5.4\pm1.9$ \\
+%DIFDELCMD < Cooperation, own discovery times & $+3.9\pm1.8$ & $+6.5\pm2.7$ & $+8.8\pm3.5$ \\
+%DIFDELCMD < Cooperation and shared warning & $+6.8\pm2.3$ & $+10.1\pm3.2$ & $+12.9\pm3.9$ \\
+%DIFDELCMD < \end{tabular}
+%DIFDELCMD < %%%
+\DIFdelendFL \DIFaddbeginFL \begin{tabular}{@{}lccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Background load (Erlangs)} \\
+\cmidrule(l){2-4}
+ & 78 & 117 & 156 \\
+\midrule
+Shared warning, no reservation & $+3.3\pm1.1$ & $+4.4\pm1.6$ & $+4.6\pm1.5$ \\
+Shared warning, individual reservation & $+3.4\pm1.1$ & $+4.7\pm1.8$ & $+5.4\pm1.9$ \\
+Cooperative reservation, own discovery times & $+3.9\pm1.8$ & $+6.5\pm2.7$ & $+8.8\pm3.5$ \\
+Cooperative reservation and shared warning & $+6.8\pm2.3$ & $+10.1\pm3.2$ & $+12.9\pm3.9$ \\
+\bottomrule
+\end{tabular}
+\DIFaddendFL \end{table}
+
+The warning alone raises the migrated fraction by $4.6$~pp at full load, in all 10 scenarios. Its background cost is small: \DIFaddbegin \DIFadd{$B_\mathrm{n}^\mathrm{c}$, the background blocking }\DIFaddend over the common window\DIFdelbegin \DIFdel{$[\min_i\tau_i,t_d)$, background blocking }\DIFdelend \DIFaddbegin \DIFadd{, }\DIFaddend rises by $1.0$~pp, in all 10 scenarios, because the warned providers start migrating earlier and switch to disaster-aware routing earlier.
+Combined with the warning, the cooperative reservation adds $12.9-4.6=8.3$~pp, almost as much as without it ($8.8$~pp), for $2.9$~pp of \DIFdelbegin \DIFdel{background blocking, so the two effects }\DIFdelend \DIFaddbegin \DIFadd{$B_\mathrm{n}^\mathrm{c}$; without the warning it costs $3.0$~pp of $B_\mathrm{n}^\mathrm{c}$ ($3.3$~pp over each provider's own window). The two effects therefore }\DIFaddend nearly add up: together they raise the migrated fraction by $12.9$~pp, for $3.9$~pp of \DIFdelbegin \DIFdel{background blocking over the common window}\DIFdelend \DIFaddbegin \DIFadd{$B_\mathrm{n}^\mathrm{c}$}\DIFaddend , and 38\% of the providers complete their migration, against 24\% with the warning alone and 16\% in the reference.
+The same holds at the lower loads, where both effects are smaller.
+Individual \DIFdelbegin \DIFdel{protection }\DIFdelend \DIFaddbegin \DIFadd{reservation }\DIFaddend still adds little to the warning: $5.4$ against $4.6$~pp at full load, a difference of $+0.8$~pp (95\% confidence interval $-0.3$ to $1.9$~pp, positive in 6 of 10 scenarios).
+
+The gain of the warning is not shared by every provider.
+The provider that discovers the threat first gains no time, and it loses the period in which it migrated before the others started; since all migrations leave node 9 through the same exit links, it now competes with them from the start.
+At full load and without reservation, its migrated fraction falls in 9 of the 10 scenarios, by $3.8$~pp on average and up to $7.4$~pp, while the other providers gain $6.7$~pp on average (worse in 3 of 40 cases), and their gain grows with how much earlier they are warned (correlation $0.78$ \DIFaddbegin \DIFadd{over the 40 cases, which share the 10 scenarios}\DIFaddend ).
+With the cooperative reservation, the loss of the first provider is halved at full load ($-1.9$~pp; it still loses in 6 of the 10 scenarios) and the others gain $5.6$~pp.
+At the lower loads the first provider still loses 3 to 5~pp, and the reservation reduces this loss less ($-3.3$ instead of $-3.7$~pp at 117~Erlangs, $-3.6$ instead of $-4.8$~pp at 78~Erlangs).
+The cost of the warning to the provider that gives it therefore falls on its own migration.
+Compared with no cooperation at all, the provider that gives the warning still gains $11.5$~pp on average under the cooperative reservation with a shared warning, but it is worse off in 4 of the 10 scenarios; the other providers gain $13.2$~pp, and none of them is worse off.
+This margin shrinks with the load: at 78~Erlangs the provider that warns gains only $1.2$~pp over no cooperation, and is still worse off in 4 of the 10 scenarios.
+
+%======================================================================
+\section{Discussion}
+\label{sec:discussion}
+%======================================================================
+
+The answer to our question is yes, with a strong qualification: information exchange lets providers migrate more, but the benefit is concentrated near full participation.
+\DIFdelbegin \DIFdel{A link can be protected }\DIFdelend \DIFaddbegin \DIFadd{Spectrum can be reserved on a link }\DIFaddend only when every provider that uses it belongs to the group, and the number of such links roughly doubles with each additional member, so about half of them appear only when the last provider joins (from 4.1 to 8.5 on average between four and five members).
+Disaster-aware routing, which each provider can adopt alone, gains $+7.7$~pp over First-Fit at $3.2$~pp of background blocking; full cooperation adds $+8.8$~pp on top of it at about the same cost ($3.3$~pp), but only when nearly all providers join.
+
+For a single provider, joining raises its own migrated fraction on average at every group size and lowers it in only 6\% of the cases (Table~\ref{tab:join}); the background blocking it pays per pp of migration rises as the background load falls\DIFdelbegin \DIFdel{(Section~6)}\DIFdelend .
+Since the gain of joining is largest when the group is nearly complete, the mechanism rewards agreements that include most providers before the warning.
+On average, small groups do not leave the network below the reference. With one or two members, however, it migrates less than if every provider \DIFdelbegin \DIFdel{protected }\DIFdelend \DIFaddbegin \DIFadd{reserved }\DIFaddend individually, because outsiders lose the individual \DIFdelbegin \DIFdel{protection }\DIFdelend \DIFaddbegin \DIFadd{reservation }\DIFaddend they would otherwise apply.
+
+Data that is not migrated before the failure is lost, whereas a blocked background request is lost only for its holding time, so an operator may accept \DIFdelbegin \DIFdel{some }\DIFdelend \DIFaddbegin \DIFadd{more }\DIFaddend background blocking for more migration.
+On the same links, the \DIFdelbegin \DIFdel{demand-driven reservation migrates only slightly more than a fixed one }\DIFdelend \DIFaddbegin \DIFadd{two rules trace nearly the same trade-off: }\DIFaddend at equal background blocking \DIFdelbegin \DIFdel{(1.1~pp on average; Section~6), so the choice of links matters more than the sizing rule.
+A large }\DIFdelend \DIFaddbegin \DIFadd{the demand-driven rule migrates only 0.9~pp more, while the largest }\DIFaddend fixed reservation (\DIFdelbegin \DIFdel{$\rho=85\%$) gives almost the same result at a higher background cost ; }\DIFdelend \DIFaddbegin \DIFadd{$\rho=95\%$) migrates the most ($+10.0$~pp, with 15 of the 50 providers completing their migration) at the highest cost ($5.6$~pp).
+The choice between them is therefore where to sit on this trade-off: }\DIFaddend the demand-driven rule \DIFdelbegin \DIFdel{needs no fraction chosen in advance}\DIFdelend \DIFaddbegin \DIFadd{picks a point without tuning $\rho$ and releases spectrum as members finish}\DIFaddend , while the fixed \DIFdelbegin \DIFdel{one }\DIFdelend \DIFaddbegin \DIFadd{rule }\DIFaddend needs no exchange of pending volumes.
+\DIFaddbegin \DIFadd{In both cases, the links on which the group can reserve bound what any sizing achieves.
+}\DIFaddend 
+
+The members bear most of the cost: the outsiders lose at most $0.3$~pp of migrated fraction on average, but up to $6.4$~pp in single subsets\DIFdelbegin \DIFdel{(Section~6)}\DIFdelend .
+The trade-off also depends on the background load: among the loads studied, the same cost of about $3$~pp of background blocking buys $8.8$~pp of migration at full load but $3.9$~pp with half the background traffic.
+
+The mechanism also has a ceiling.
+Even with all providers cooperating, 74\% of the providers do not finish, against 84\% in the reference.
+In the two scenarios we inspected, migration holds most of the occupied spectrum on the exit links. We therefore conjecture that part of the shortfall comes from competition among migrations there, which a reservation cannot relieve because it restricts only background traffic. The large volume relative to the window is likely another cause.
+Raising the migrated fraction further would need other levers, such as coordinating the members' migrations or reducing the volumes to migrate.
+
+\DIFdelbegin \DIFdel{One such }\DIFdelend \DIFaddbegin \DIFadd{A different }\DIFaddend lever needs no reservation \DIFaddbegin \DIFadd{at all}\DIFaddend : a shared warning, the simplest form of information-only cooperation, adds $4.6$~pp for about 1~pp of background blocking \DIFaddbegin \DIFadd{over the common window}\DIFaddend , and the reservation still adds $8.3$~pp on top of it, almost as much as without the warning\DIFdelbegin \DIFdel{(Section~\ref{sec:warning})}\DIFdelend ; with both, 38\% of the providers complete their migration.
+Its cost falls on the provider that gives the warning, which loses about 4~pp of its own migrated fraction at full load, or 2~pp with the reservation, so a provider that has discovered the threat has a reason not to warn the others; even with the reservation, it is worse off than with no cooperation in 4 of the 10 scenarios.
+An agreement made before the disaster makes warning worthwhile in expectation: averaged over providers, one that does not know whether it will be the first gains the network mean, $4.6$~pp ($4.1$~pp under the reservation), provided that every provider is equally likely to discover first.
+Hono\DIFdelbegin \DIFdel{u}\DIFdelend ring the agreement is then a matter of trust between providers that expect to face disasters together again: each is the warner in some disasters and is warned in the others, so \DIFdelbegin \DIFdel{warning pays }\DIFdelend \DIFaddbegin \DIFadd{we expect warning to pay }\DIFaddend over time as long as the others reciprocate.
+We do not model this interaction; the argument also presumes that a withheld warning can be detected, and that no provider is systematically the first to discover the threat, since one that usually is would bear the cost without the benefit and would need another form of compensation.
+The incentive is also weaker at \DIFdelbegin \DIFdel{light }\DIFdelend \DIFaddbegin \DIFadd{lower background }\DIFaddend load, where the provider that warns gains little even under the reservation.
+
+\DIFdelbegin \paragraph{\DIFdel{Limitations.}}
+%DIFAUXCMD
+\addtocounter{paragraph}{-1}%DIFAUXCMD
+\DIFdel{The }\DIFdelend \DIFaddbegin \DIFadd{These }\DIFaddend results rest on simplifying assumptions.
+The \DIFdelbegin \DIFdel{infrastructure owner }\DIFdelend \DIFaddbegin \DIFadd{InP }\DIFaddend discloses $\sigma(e)$ truthfully, and members report their overlays and pending volumes truthfully and apply the restriction. The counts are not anonymous: with all providers but one in the group, they reveal the remaining provider's overlay.
+The forecast is perfect and pending volumes are exchanged instantly.
+Migration is modeled as many short independent requests, without setup delays or transport-layer effects. Every provider has the same \DIFaddbegin \DIFadd{critical }\DIFaddend volume, and \DIFdelbegin \DIFdel{providers that finish keep offering migration until $t_d$}\DIFdelend \DIFaddbegin \DIFadd{after it each provider keeps evacuating data of lower priority at the same rate; a provider that stopped instead would leave more spectrum to the others}\DIFaddend .
+Blocking rates count requests rather than bit rate, so they likely understate the bandwidth lost by large requests.
+The evaluation uses one topology, one traffic model and one disaster node\DIFdelbegin \DIFdel{; with }\DIFdelend \DIFaddbegin \DIFadd{, the same in all scenarios.
+The number of links on which a group can reserve, and in particular the number of exit links, depends on where the disaster strikes, so the gains may differ for other disaster nodes; drawing the disaster node at random for each set of experiments, which the scenario generator supports, would test this.
+With }\DIFaddend a regional disaster, we expect more of the links leaving the damaged area to be shared and fewer to be provably exclusive.
+Finally, the reservation covers only the members' main paths, and we computed no centralized upper bound, so the distance from the best achievable trade-off is unknown.
+
+%======================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+%======================================================================
+
+We asked whether providers that share an elastic optical network and exchange only information can migrate more data in the warning window than providers that act alone.
+Under the model studied, they can, but mainly when nearly all of them take part, because \DIFdelbegin \DIFdel{a link can be protected }\DIFdelend \DIFaddbegin \DIFadd{spectrum can be reserved on a link }\DIFaddend only when all of its users belong to the group.
+\DIFdelbegin \DIFdel{The gain comes from protecting the }\DIFdelend \DIFaddbegin \DIFadd{Per point of background blocking, cooperative and individual reservation buy about the same migration; the gain of cooperation comes from the larger set of }\DIFaddend links the group can prove exclusive\DIFdelbegin \DIFdel{; at }\DIFdelend \DIFaddbegin \DIFadd{, which lets it buy much more migration. At }\DIFaddend equal background blocking, sizing the reservation to the pending migration adds only \DIFdelbegin \DIFdel{about 1}\DIFdelend \DIFaddbegin \DIFadd{0.9}\DIFaddend ~pp over a fixed fraction.
+For providers, the practical lesson is to agree before the warning on a group that includes nearly every \DIFdelbegin \DIFdel{tenant of }\DIFdelend \DIFaddbegin \DIFadd{provider using }\DIFaddend the links on their migration paths. Partial groups \DIFdelbegin \DIFdel{protect }\DIFdelend \DIFaddbegin \DIFadd{reserve on }\DIFaddend few links, and with one or two members the network migrates less than if every provider \DIFdelbegin \DIFdel{protected }\DIFdelend \DIFaddbegin \DIFadd{reserved }\DIFaddend individually.
+Disaster-aware routing needs no agreement and should be adopted first. Full cooperation adds about as much again at a cost in the members' own background traffic, and among the loads studied the \DIFdelbegin \DIFdel{trade-off improves as the background load grows}\DIFdelend \DIFaddbegin \DIFadd{migration gained per pp of background blocking is larger at higher background load}\DIFaddend . A warning shared under an agreement made in advance adds a further gain at a small background cost, although the provider that gives it loses part of its migration.
+Even with full cooperation most providers do not complete their migration, so the reservation is one lever among several.
+
+The mechanism requires that the \DIFdelbegin \DIFdel{infrastructure owner }\DIFdelend \DIFaddbegin \DIFadd{InP }\DIFaddend disclose a count per link and that members exchange their overlays (and, for the demand-driven rule, their pending volumes).
+Possible extensions include inferring the \DIFdelbegin \DIFdel{tenant }\DIFdelend \DIFaddbegin \DIFadd{per-link provider }\DIFaddend count instead of receiving it, reserving on the members' alternative paths and coordinating the members' migrations.
+The evaluation could also cover other topologies, \DIFdelbegin \DIFdel{regional disasters, other disaster locations}\DIFdelend \DIFaddbegin \DIFadd{randomly drawn and regional disasters}\DIFaddend , lightly loaded networks and migration volumes that providers can complete before the failure.
+
+{\small
+\bibliographystyle{plain}
+\bibliography{references}
+}
+
+\end{document}
