@@ -1,0 +1,13 @@
+{
+  "name": "tcc-apresentacao",
+  "private": true,
+  "description": "Gera ../TCC_apresentacao.pptx a partir de deck.js",
+  "scripts": {
+    "slides": "NODE_PATH=./node_modules node deck.js ../TCC_apresentacao.pptx",
+    "preview": "sh exportar_pdf.sh",
+    "tudo": "npm run slides && npm run preview"
+  },
+  "dependencies": {
+    "pptxgenjs": "3.12.0"
+  }
+}

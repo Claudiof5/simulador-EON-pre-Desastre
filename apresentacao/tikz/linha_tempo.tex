@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}\usepackage{amsmath,amssymb}\usepackage{xcolor}
+\usepackage{tikz}\usetikzlibrary{arrows.meta,positioning,decorations.pathreplacing,patterns,shapes.geometric}
+\usepackage[paperwidth=30cm,paperheight=20cm,margin=1cm]{geometry}\pagestyle{empty}
+\begin{document}\centering
+\begin{tikzpicture}[x=1.15cm,y=0.55cm,font=\small]
+  % time axis
+  \draw[-{Stealth[length=2.2mm]}] (0,0) -- (11.2,0) node[right] {$t$};
+  \draw (0,0.15) -- (0,-0.15) node[below] {$0$};
+  % discovery times
+  \foreach \x in {3.6,4.3,5.0,5.4,6.1} {
+    \draw (\x,0.15) -- (\x,-0.15);
+  }
+  \node[below] at (3.6,-0.15) {$\tau_{(1)}$};
+  \node[below] at (6.1,-0.15) {$\tau_{(5)}$};
+  \node[below] at (4.85,-0.25) {$\cdots$};
+  % failure
+  \draw[very thick,red!75!black] (9.6,0.5) -- (9.6,-0.5) node[below] {$t_d$};
+  % provider windows
+  \foreach \x/\y/\l in {3.6/1.2/1,4.3/2.1/2,5.0/3.0/3,5.4/3.9/4,6.1/4.8/5} {
+    \fill[blue!12] (\x,\y-0.3) rectangle (9.6,\y+0.3);
+    \draw[blue!60!black] (\x,\y-0.3) rectangle (9.6,\y+0.3);
+    \draw[gray!70] (0,\y) -- (\x,\y);
+    \node[left,font=\scriptsize] at (0,\y) {provedor \l};
+  }
+  \node[font=\scriptsize,gray!50!black] at (1.8,5.55) {operação normal};
+  \node[font=\scriptsize,blue!50!black,align=center] at (7.6,5.75) {janela de aviso $[\tau_i,t_d)$:\\[-1pt] roteamento ciente do desastre, migração};
+  \node[font=\scriptsize,red!60!black,align=left,anchor=west] at (9.75,3.0) {$V_d$ falha;\\[-1pt] dado não\\[-1pt] migrado é perdido};
+\end{tikzpicture}
+\end{document}
